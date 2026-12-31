@@ -546,7 +546,8 @@ function migrate(){const c=C();if(c.v2)return;const cv=x=>CAL[String(x).toLowerC
  c.v2=1;save('core')}
 (async()=>{
  try{const use=window.claude&&window.claude.use;
-  if(!use)dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}};if(SB){if(sess){col=cloudCol;await pull()}}else if(use){const[db,user,d]=await Promise.all(['db','user','downloads'].map(n=>window.claude.use(n)));dl=d;const id=db&&user&&await user.id();if(id){col=db.collection('data/users/'+id);await pull()}}}catch(e){syncErr='load'}
+  if(window.HMAndroid)dl={save:async({filename,data})=>{if(!window.HMAndroid.save(filename,data))throw new Error('save')}};
+  else if(!use)dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}};if(SB){if(sess){col=cloudCol;await pull()}}else if(use){const[db,user,d]=await Promise.all(['db','user','downloads'].map(n=>window.claude.use(n)));dl=d;const id=db&&user&&await user.id();if(id){col=db.collection('data/users/'+id);await pull()}}}catch(e){syncErr='load'}
  const gate=SB&&!sess;
  if(!gate&&(!col||loaded))migrate();
  const t=today();if(!gate&&!C().logins[t]&&(!col||loaded)){C().logins[t]=1;save('core')}
