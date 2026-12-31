@@ -132,7 +132,6 @@ const SB=window.HM_CONFIG&&window.HM_CONFIG.url&&window.HM_CONFIG.key?window.HM_
 let sess=SB?raw.get('hm.sb'):null;
 const NS=sess?'@'+sess.id:'';
 const ls={get:k=>raw.get(k+NS),set:(k,v)=>raw.set(k+NS,v)};
-if(sess&&!ls.get('hm.docs')&&!raw.get('hm.claimed')&&raw.get('hm.docs')){ls.set('hm.docs',raw.get('hm.docs'));raw.set('hm.claimed',1)}
 /* ---------- store: local first, private cloud copy when available ---------- */
 let D=ls.get('hm.docs')||{},col=null,dl=null,loaded=false,syncErr='',timers={},chain={};
 const core0=()=>({name:'',photo:'',lang:'ar',digits:'arab',pomo:25,brk:5,readGoal:15,yearGoal:20,wird:4,wirdStart:'',remind:false,times:['05:20','12:00','14:47','17:06','18:29'],diaryHide:false,pin:'',auth:null,
@@ -144,22 +143,56 @@ trackers:[{id:'mood',name:'المزاج',opts:[['#c99097','يوم سعيد'],['#
 const doc=(k,def)=>{if(!D[k])D[k]={t:0,v:def};return D[k].v};
 const C=()=>doc('core',core0());
 function save(k){D[k].t=Date.now();if(!ls.set('hm.docs',D))toast(L('مساحة المتصفح ممتلئة','Browser storage is full'));push(k)}
-function push(k){if(!col||!loaded)return;clearTimeout(timers[k]);timers[k]=setTimeout(()=>{chain[k]=(chain[k]||Promise.resolve()).then(()=>col.doc(k).set({t:D[k].t,v:JSON.stringify(D[k].v)})).then(()=>{if(syncErr){syncErr='';render()}},()=>{syncErr='save';render()})},700)}
-async function pull(){
- const snap=await Promise.race([col.get(),new Promise((_,n)=>setTimeout(()=>n(new Error('t')),10000))]);
- const synced=ls.get('hm.synced'),remote={};
- snap.docs.forEach(s=>{const x=s.data();try{remote[s.id]={t:x.t,v:JSON.parse(x.v)}}catch(e){}});
- for(const k in remote)if(!D[k]||!synced||remote[k].t>D[k].t)D[k]=remote[k];
- loaded=true;syncErr='';ls.set('hm.synced',1);ls.set('hm.docs',D);
- for(const k in D)if(D[k].t&&(!remote[k]||D[k].t>remote[k].t))push(k);
-}
-async function retry(){try{if(!loaded){await pull();migrate()}else Object.keys(D).forEach(push);syncErr=''}catch(e){syncErr='load'}render()}
+/* ---------- sync: three-way merge, so a stale device never overwrites newer data ---------- */
+const canon=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(n=>[n,v[n]])):v);
+const same=(a,b)=>canon(a)===canon(b);
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const byId=x=>Array.isArray(x)&&x.every(i=>isObj(i)&&i.id!=null);
+function merge(b,l,r,localNewer){
+ if(same(l,r))return l;
+ if(b!==undefined){if(same(l,b))return r;if(same(r,b))return l}
+ if(byId(l)&&byId(r)){const map=a=>Object.fromEntries((byId(a)?a:[]).map(x=>[x.id,x]));return Object.values(merge(b===undefined?undefined:map(b),map(l),map(r),localNewer))}
+ if(isObj(l)&&isObj(r)){const o={};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const had=isObj(b)&&k in b;
+   if(!(k in l)){if(!(had&&same(r[k],b[k])))o[k]=r[k]}
+   else if(!(k in r)){if(!(had&&same(l[k],b[k])))o[k]=l[k]}
+   else o[k]=merge(had?b[k]:undefined,l[k],r[k],localNewer)}return o}
+ return localNewer?l:r}
+const dialogOpen=()=>{const d=$('#dlg');return !!d&&d.open};
+let queue=Promise.resolve();
+const sync=()=>queue=queue.catch(()=>{}).then(doSync);
+async function doSync(){
+ const snap=await Promise.race([col.get(),new Promise((_,n)=>setTimeout(()=>n(new Error('timeout')),10000))]);
+ if(loaded&&dialogOpen()){later(1500);return false}
+ const remote={};snap.docs.forEach(x=>{const d=x.data();try{remote[x.id]={t:d.t,v:JSON.parse(d.v)}}catch(e){}});
+ let changed=false;const writes=[];
+ for(const k of new Set([...Object.keys(remote),...Object.keys(D)])){const l=D[k],r=remote[k];
+  if(!r){if(l.t)writes.push([k,l.v,l.t]);continue}
+  if(!l||!l.t){D[k]={t:r.t,v:r.v,b:canon(r.v)};changed=true;continue}
+  const m=merge(l.b?JSON.parse(l.b):undefined,l.v,r.v,!!l.b&&l.t>=r.t);
+  if(!same(m,l.v)){l.v=m;changed=true}
+  if(same(m,r.v)){l.t=r.t;l.b=canon(m)}else{l.t=Date.now();writes.push([k,m,l.t])}}
+ ls.set('hm.docs',D);
+ for(const[k,v,t]of writes){const text=JSON.stringify(v),sent=canon(v);await col.doc(k).set({t,v:text});D[k].b=sent}
+ ls.set('hm.docs',D);return changed}
+const typing=()=>/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+let syncTimer;
+function later(ms){clearTimeout(syncTimer);syncTimer=setTimeout(refresh,ms)}
+async function refresh(){if(!col)return;if(!loaded){if(document.visibilityState==='visible')await retry();return}
+ try{const changed=await sync(),had=syncErr;syncErr='';if((changed||had)&&!typing()&&!dialogOpen())render()}
+ catch(e){if(!syncErr){syncErr='save';if(!typing()&&!dialogOpen())render()}}}
+function push(){if(col&&loaded)later(700)}
+async function pull(){await sync();loaded=true;syncErr=''}
+document.addEventListener('visibilitychange',()=>{clearTimeout(syncTimer);refresh()});
+window.addEventListener('online',refresh);
+setInterval(()=>{if(document.visibilityState==='visible')refresh()},30000);
+async function retry(){try{if(!loaded){await pull();migrate()}else await sync();syncErr=''}catch(e){syncErr='load'}render()}
 /* ---------- accounts ---------- */
 const A={};
 async function sbFetch(path,body,method='POST',headers={},retried){
  const r=await fetch(SB.url.replace(/\/$/,'')+path,{method,headers:{apikey:SB.key,'Content-Type':'application/json',...(sess?{Authorization:'Bearer '+sess.token}:{}),...headers},body:body?JSON.stringify(body):undefined});
  if(r.status===401&&sess&&!retried){const t=await fetch(SB.url.replace(/\/$/,'')+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:sess.refresh})});
-  if(t.ok){const j=await t.json();sess.token=j.access_token;sess.refresh=j.refresh_token;raw.set('hm.sb',sess);return sbFetch(path,body,method,headers,true)}}
+  if(t.ok){const j=await t.json();sess.token=j.access_token;sess.refresh=j.refresh_token;raw.set('hm.sb',sess);return sbFetch(path,body,method,headers,true)}
+  if(t.status===400||t.status===401){raw.set('hm.sb',null);location.reload()}}
  const txt=await r.text(),j=txt?JSON.parse(txt):null;if(!r.ok)throw new Error((j&&(j.msg||j.error_description||j.message))||r.status);return j}
 const cloudCol={get:async()=>{const rows=await sbFetch('/rest/v1/docs?select=k,t,v',null,'GET');return{docs:rows.map(x=>({id:x.k,data:()=>x}))}},
  doc:k=>({set:d=>sbFetch('/rest/v1/docs?on_conflict=user_id,k',{k,t:d.t,v:d.v},'POST',{Prefer:'resolution=merge-duplicates,return=minimal'})})};
@@ -170,9 +203,10 @@ async function account(isNew){const email=V('le'),password=$('#lp').value,out=$(
   const j=await sbFetch('/auth/v1/token?grant_type=password',{email,password});
   if(!j.access_token){out.textContent=L('أنشأنا الحساب. افتح رسالة التأكيد في بريدك ثم سجّل الدخول.','Account created. Confirm by email, then sign in.');return}
   raw.set('hm.sb',{id:j.user.id,email:j.user.email,token:j.access_token,refresh:j.refresh_token});location.reload()}
- catch(e){out.textContent=L('تعذّر الدخول: ','Could not sign in: ')+e.message}}
+ catch(e){const m=e.message;out.textContent=/already been registered|already registered/i.test(m)?L('هذا البريد له حساب بالفعل، اضغط «دخول».','Email already registered. Use Sign in.'):/invalid login/i.test(m)?L('البريد أو كلمة السر غير صحيحة.','Wrong email or password.'):/fetch|network/i.test(m)?L('لا يوجد اتصال بالإنترنت أو المتصفح يمنع الاتصال.','No connection, or the browser is blocking it.'):L('تعذّر الدخول: ','Could not sign in: ')+m}}
 A.signup=()=>account(true);
-A.signout=()=>{raw.set('hm.sb',null);location.reload()};
+A.signout=async()=>{try{if(col&&loaded)await sync()}catch(e){if(!confirm2){confirm2=true;toast(L('لم تُرفع آخر التغييرات. اضغط مرة أخرى للخروج.','Latest changes not uploaded. Press again to sign out.'));return}}raw.set('hm.sb',null);location.reload()};
+let confirm2=false;
 /* ---------- helpers ---------- */
 const L=(a,e)=>C().lang==='en'?e:a;
 const loc=()=>C().lang==='en'?'en-GB':'ar-EG-u-nu-'+(C().digits==='arab'?'arab':'latn');
@@ -213,6 +247,7 @@ const safeImg=s=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s||'')?s:'';
 const safeCol=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#a9825f';
 /* ---------- state ---------- */
 let view='home',zoom=false,tab={},pick={study:'all'},cur=today(),per='week',off=0,monthOff=0,yr=new Date().getFullYear(),unlocked=false,diaryOpen=false,open={};
+let shown='',day0=today();
 A.go=v=>{view=v;diaryOpen=false;render();scrollTo(0,0)};
 A.tab=a=>{const[k,v]=a.split(':');tab[k]=v;render()};
 const tabs=(k,list)=>{tab[k]=tab[k]||list[0][0];return `<div class="tabs">${list.map(([v,t])=>btn('tab',t,k+':'+v,tab[k]===v?'on':'')).join('')}</div>`};
@@ -449,7 +484,7 @@ A.pin=()=>sheet(L('رمز اليوميات','Diary PIN'),(C().pin?inp('old',L('�
 A.hide=()=>{C().diaryHide=!C().diaryHide;save('core');render()};
 A.secret=()=>{if(C().diaryHide)A.diary()};
 A.export=async()=>{try{await dl.save({filename:'hm-life-backup-'+today()+'.json',data:JSON.stringify(D)})}catch(e){toast(L('لم يتم التنزيل.','Download not completed.'))}};
-A.import=async(_,el)=>{try{const x=JSON.parse(await el.files[0].text());if(!x.core||!Array.isArray(x.core.v.subjects))throw 0;confirmDo(L('استبدال البيانات بالنسخة؟','Replace data with this backup?'),()=>{const now=Date.now();for(const k in D)if(!x[k]&&(k.startsWith('book-')))D[k].v.del=true,save(k);else if(!x[k]&&k!=='core'){D[k].v=k.startsWith('ses-')?{list:[]}:k.startsWith('diary-')?{e:{}}:{prayers:{},wird:{},tasbih:{},marks:{}};save(k)}for(const k in x)if(x[k]&&x[k].v){D[k]={t:now,v:x[k].v};save(k)}migrate()})}catch(e){toast(L('الملف ليس نسخة صالحة.','Not a valid backup.'))}};
+A.import=async(_,el)=>{try{const x=JSON.parse(await el.files[0].text());if(!x.core||!Array.isArray(x.core.v.subjects))throw 0;confirmDo(L('استبدال البيانات بالنسخة؟','Replace data with this backup?'),()=>{const now=Date.now();for(const k in D)if(!x[k]&&(k.startsWith('book-')))D[k].v.del=true,save(k);else if(!x[k]&&k!=='core'){D[k].v=k.startsWith('ses-')?{list:[]}:k.startsWith('diary-')?{e:{}}:{prayers:{},wird:{},tasbih:{},marks:{}};save(k)}for(const k in x)if(x[k]&&x[k].v){D[k]={t:now,v:x[k].v,b:(D[k]||{}).b};save(k)}migrate()})}catch(e){toast(L('الملف ليس نسخة صالحة.','Not a valid backup.'))}};
 A.wipe=()=>confirmDo(L('مسح كل البيانات نهائيًا؟ نزّل نسخة أولًا إن أردت.','Erase everything permanently?'),()=>{for(const k in D){D[k].v=k==='core'?core0():k.startsWith('ses-')?{list:[]}:k.startsWith('diary-')?{e:{}}:k.startsWith('book-')?{del:true}:{prayers:{},wird:{},tasbih:{},marks:{}};save(k)}T=null;saveT();migrate()});
 /* ---------- shell ---------- */
 /* ---------- achievements ---------- */
@@ -477,14 +512,15 @@ function drawNav(){const nv=$('#nav'),T_=TITLES();nv.hidden=false;
  if(nv.dataset.lang!==C().lang){nv.dataset.lang=C().lang;nv.innerHTML='<span id="bubble"></span>'+ORDER.map(([v,i])=>`<button type="button" data-act="go" data-a="${v}" aria-label="${T_[v]}" class="${v==='home'?'homeb':''}">${ic(i)}${v==='home'?'':`<span>${T_[v]}</span>`}</button>`).join('')}
  let on=null;nv.querySelectorAll('button').forEach(b=>{const is=b.dataset.a===view;b.classList.toggle('on',is);is?(b.setAttribute('aria-current','page'),on=b):b.removeAttribute('aria-current')});
  const bb=$('#bubble');bb.style.opacity=on?1:0;if(on){if(bb.dataset.v&&bb.dataset.v!==view){bb.classList.remove('move');void bb.offsetWidth;bb.classList.add('move')}bb.dataset.v=view;bb.style.left=on.offsetLeft+'px';bb.style.width=on.offsetWidth+'px'}}
-function render(){const c=C(),app=$('#app');if(loaded||!col)checkAch();app.dir=c.lang==='en'?'ltr':'rtl';app.lang=c.lang;
+function render(){const c=C(),app=$('#app');if(day0!==today()){if(cur===day0)cur=today();if(ddate===day0&&!diaryOpen)ddate=today();day0=today()}if((loaded||!col)&&!(SB&&!sess))checkAch();app.dir=c.lang==='en'?'ltr':'rtl';app.lang=c.lang;
  if(SB&&!sess){$('#nav').hidden=true;app.innerHTML=`<div class="wrap" style="max-width:420px;margin:auto"><form class="card" id="cloud"><div style="text-align:center">${LOGO(96)}<h1>HACK MY LIFE</h1></div>${inp('le',L('البريد','Email'),'','email')}${inp('lp',L('كلمة السر','Password'),'','password')}<p class="danger" id="lerr" role="alert"></p><div class="row" style="justify-content:center"><button class="pri">${L('دخول','Sign in')}</button>${btn('signup',L('حساب جديد','Create account'))}</div></form></div>`;return}
  if(!SB&&c.auth&&!unlocked&&ls.get('hm.in')!==c.auth.h){$('#nav').hidden=true;app.innerHTML=`<div class="wrap" style="max-width:420px;margin:auto"><form class="card" id="login"><div style="text-align:center">${LOGO(96)}</div><h1>HACK MY LIFE</h1>${inp('le',L('البريد','Email'),'','email')}${inp('lp',L('كلمة السر','Password'),'','password')}<p class="danger" id="lerr" role="alert"></p><div class="row"><button class="pri">${L('دخول','Sign in')}</button>${btn('forgot',L('نسيت كلمة السر','Forgot password'),'','ghost')}</div></form></div>`;return}
  const views={home,muslim,study,reader,personal,progress:prog,stats,settings,ach:achievements},title=view==='home'?L('أهلًا ','Hi ')+esc(c.name):TITLES()[view];
  const hb=(v,i)=>`<button class="hb ${view===v?'pri':''}" data-act="go" data-a="${v}" aria-label="${TITLES()[v]}">${ic(i)}</button>`;
- const keep=$('.hw'),sx=keep?keep.scrollLeft:0;
+ const HS='.hw,.tabs,.shelves,.bars',pos=shown===view+JSON.stringify(tab)?[...app.querySelectorAll(HS)].map(e=>e.scrollLeft):null;
  app.innerHTML=`<div class="wrap"><header dir="rtl">${LOGO()}<h1 ${view==='settings'?'data-act="secret"':''}>${title}<div class="mut">${F(today(),{weekday:'short',day:'numeric',month:'long'})}</div></h1><button class="av" data-act="profile" aria-label="${L('الملف الشخصي','Profile')}">${safeImg(c.photo)?`<img src="${c.photo}" alt="">`:ic('user')}</button>${hb('ach','cup')}${hb('progress','cal')}${hb('stats','chart')}${hb('settings','gear')}</header>
- ${syncErr?`<div class="note row"><span class="grow">${L('تعذّرت المزامنة. بياناتك محفوظة على هذا الجهاز.','Sync failed. Your data is kept on this device.')}</span>${btn('retry',L('أعد المحاولة','Retry'))}</div>`:''}<main>${views[view]()}</main></div>`;drawNav();paintHeart();if(sx&&$('.hw'))$('.hw').scrollLeft=sx}
+ ${syncErr?`<div class="note row"><span class="grow">${L('تعذّرت المزامنة. بياناتك محفوظة على هذا الجهاز.','Sync failed. Your data is kept on this device.')}</span>${btn('retry',L('أعد المحاولة','Retry'))}</div>`:''}<main>${views[view]()}</main></div>`;drawNav();paintHeart();shown=view+JSON.stringify(tab);
+ app.querySelectorAll(HS).forEach((e,i)=>{if(pos&&pos[i]!==undefined)e.scrollLeft=pos[i];else if(e.classList.contains('bars'))e.scrollLeft=e.scrollWidth;else{const on=e.querySelector('button.on');if(on)e.scrollLeft+=on.getBoundingClientRect().left-e.getBoundingClientRect().left-(e.clientWidth-on.offsetWidth)/2}})}
 A.retry=retry;
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&A[el.dataset.act])A[el.dataset.act](el.dataset.a||'',el)});
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-act]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A[g.dataset.act](g.dataset.a)}});
@@ -497,7 +533,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();
  if(e.target.id==='login'){const a=C().auth,h=await hash(V('lp'));if(V('le').toLowerCase()===a.email.toLowerCase()&&h===a.h){unlocked=true;ls.set('hm.in',h);render()}else $('#lerr').textContent=L('البريد أو كلمة السر غير صحيحة.','Wrong email or password.');return}
  const fn=onOk;if(!fn)return;const ok=await fn();if(ok&&onOk===fn){close();render()}});
 let reminded='';
-setInterval(()=>{if(T){const cl=$('#clock');if(cl){cl.textContent=clockText();$('#hand').setAttribute('transform',`rotate(${elapsed()/(T.limit||3600)*360} 100 105)`)}
+setInterval(()=>{if(SB&&!sess)return;if(day0!==today()&&!typing()&&!dialogOpen()){if(loaded||!col){C().logins[today()]=1;save('core')}render()}if(T){const cl=$('#clock');if(cl){cl.textContent=clockText();$('#hand').setAttribute('transform',`rotate(${elapsed()/(T.limit||3600)*360} 100 105)`)}
  if(T.at&&T.limit&&elapsed()>=T.limit&&!$('#dlg').open){const study=T.type==='study';T.acc=T.limit*1000;T.at=0;saveT();finish();if(study)toast(L('انتهى المؤقت. خذ راحة ','Time is up. Take a break of ')+dur(C().brk))}}
  const c=C();if(c.remind){const hm=new Date().toTimeString().slice(0,5),i=c.times.indexOf(hm),id=today()+hm;if(i>=0&&reminded!==id){reminded=id;toast(L('حان وقت صلاة ','Time for ')+PR()[i])}}},1000);
 const CAL={'#f0647a': '#c07a6b', '#f5c84c': '#d9b26a', '#9bdc5a': '#a3ad74', '#a78bfa': '#9d87a3', '#38bdf8': '#86a0a8', '#f472b6': '#c99097', '#f0559d': '#c99097', '#4ade80': '#8a9a6b', '#94a3b8': '#a89b8c', '#fb923c': '#c98d5b', '#facc15': '#d9c27a', '#a16207': '#7d5a41', '#2dd4bf': '#8fa58f', '#bae6fd': '#cbd8d8', '#7dd3fc': '#b4c8ca', '#0ea5e9': '#8aa7ad', '#3b82f6': '#77959e', '#2563eb': '#64838e', '#1d4ed8': '#53707c', '#4338ca': '#43596a'};
@@ -509,9 +545,11 @@ function migrate(){const c=C();if(c.v2)return;const cv=x=>CAL[String(x).toLowerC
  P('s-focus','student','التركيز',[['#c07a6b','مشتت'],['#d9b26a','متوسط'],['#8a9a6b','مركز']]);
  c.v2=1;save('core')}
 (async()=>{
- try{const use=window.claude&&window.claude.use;if(SB){if(sess){col=cloudCol;await pull()}}else if(use){const[db,user,d]=await Promise.all(['db','user','downloads'].map(n=>window.claude.use(n)));dl=d;const id=db&&user&&await user.id();if(id){col=db.collection('data/users/'+id);await pull()}}}catch(e){syncErr='load'}
- if(!col||loaded)migrate();
- const t=today();if(!C().logins[t]&&(!col||loaded)){C().logins[t]=1;save('core')}
+ try{const use=window.claude&&window.claude.use;
+  if(!use)dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}};if(SB){if(sess){col=cloudCol;await pull()}}else if(use){const[db,user,d]=await Promise.all(['db','user','downloads'].map(n=>window.claude.use(n)));dl=d;const id=db&&user&&await user.id();if(id){col=db.collection('data/users/'+id);await pull()}}}catch(e){syncErr='load'}
+ const gate=SB&&!sess;
+ if(!gate&&(!col||loaded))migrate();
+ const t=today();if(!gate&&!C().logins[t]&&(!col||loaded)){C().logins[t]=1;save('core')}
  render()})();
 </script>
 </body></html>
