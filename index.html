@@ -82,6 +82,7 @@ header h1{flex:1;min-width:0}
 #b3 .row,#cam .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #b3 button,#cam button{background:#f7f0e5;color:#4b2f25;border:0;border-radius:99px;padding:9px 16px;cursor:pointer}
 #cam .view{position:relative;max-width:100%;border-radius:12px;overflow:hidden;background:#000}
+#cam .torch[aria-pressed=true]{background:#ffd27a}
 #cam video{width:100%;height:100%;object-fit:cover}
 @media(prefers-reduced-motion:reduce){#b3 .fly,.book{transition:none}}
 dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:18px;width:min(520px,calc(100vw - 24px));max-height:86vh;padding:18px}
@@ -520,7 +521,7 @@ function findBox(cv){const w=160,h=Math.max(1,Math.round(cv.height*w/cv.width)),
  const[x0,x1]=run(cols),[y0,y1]=run(rows),bw=(x1-x0)/w,bh=(y1-y0)/h;
  return bw>.06&&bh>.15&&bw*bh<.96?{x:x0/w,y:y0/h,w:bw,h:bh,auto:true}:{x:.08,y:.06,w:.84,h:.88,auto:false}}
 A.shoot=async key=>{const f=FACES.find(x=>x[0]===key);
- const d=overlay('cam',`<b>${L(f[1],f[2])}</b><div class="view" style="aspect-ratio:3/4;width:min(100%,45vh)"><video autoplay muted playsinline></video></div><p class="msg" role="status">${L('صوّر الجزء ده على خلفية سادة ومختلفة عن لونه','Photograph this side on a plain, contrasting background')}</p><div class="row"><button type="button" class="go">${L('التقط الصورة','Capture')}</button><button type="button" class="pick">${L('من المعرض','Gallery')}</button><input type="file" accept="image/*" hidden><button type="button" class="x">${L('إلغاء','Cancel')}</button></div>`);
+ const d=overlay('cam',`<b>${L(f[1],f[2])}</b><div class="view" style="aspect-ratio:3/4;width:min(100%,45vh)"><video autoplay muted playsinline></video></div><p class="msg" role="status">${L('صوّر الجزء ده على خلفية سادة ومختلفة عن لونه','Photograph this side on a plain, contrasting background')}</p><div class="row"><button type="button" class="go">${L('التقط الصورة','Capture')}</button><button type="button" class="torch" aria-pressed="false" hidden>⚡ ${L('الفلاش','Flash')}</button><button type="button" class="pick">${L('من المعرض','Gallery')}</button><input type="file" accept="image/*" hidden><button type="button" class="x">${L('إلغاء','Cancel')}</button></div>`);
  const v=d.querySelector('video'),go=d.querySelector('.go'),file=d.querySelector('input');let stream;
  const off=()=>stream&&stream.getTracks().forEach(t=>t.stop()),stop=()=>{off();d.remove()};
  const edit=(src,w,h)=>{off();const k=Math.min(1,1400/Math.max(w,h)),full=document.createElement('canvas');full.width=Math.round(w*k);full.height=Math.round(h*k);full.getContext('2d').drawImage(src,0,0,full.width,full.height);let box=findBox(full);
@@ -537,7 +538,9 @@ A.shoot=async key=>{const f=FACES.find(x=>x[0]===key);
  d.oncancel=e=>{e.preventDefault();stop()};d.querySelector('.x').onclick=stop;d.querySelector('.pick').onclick=()=>file.click();
  file.onchange=()=>{if(!file.files[0])return;const img=new Image(),u=URL.createObjectURL(file.files[0]);img.onload=()=>{edit(img,img.width,img.height);URL.revokeObjectURL(u)};img.onerror=()=>d.querySelector('.msg').textContent=L('تعذّرت قراءة الصورة.','Could not read the image.');img.src=u};
  go.onclick=()=>{if(v.videoWidth)edit(v,v.videoWidth,v.videoHeight)};
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false});if(!d.isConnected||!v.isConnected)return off();v.srcObject=stream}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false});if(!d.isConnected||!v.isConnected)return off();v.srcObject=stream;
+  const track=stream.getVideoTracks()[0],torch=d.querySelector('.torch'),no=()=>d.querySelector('.msg').textContent=L('الفلاش غير متاح على الكاميرا أو المتصفح ده.','Flash is not available on this camera or browser.');let lit=false;torch.hidden=false;
+  torch.onclick=async()=>{const caps=track.getCapabilities?track.getCapabilities():{};if(!caps.torch)return no();try{await track.applyConstraints({advanced:[{torch:!lit}]});lit=!lit;torch.setAttribute('aria-pressed',lit)}catch(e){no()}}}
  catch(e){go.hidden=true;d.querySelector('.msg').textContent=L('تعذّر فتح الكاميرا. اسمح للتطبيق باستخدامها، أو اختر صورة من المعرض.','Could not open the camera. Allow camera access or pick from the gallery.')}};
 let bookNow={};
 
