@@ -1,0 +1,14 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="session" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_session">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.hmlife.app" android:targetClass="com.hmlife.app.MainActivity"><extra android:name="go" android:value="session"/></intent>
+  </shortcut>
+  <shortcut android:shortcutId="quote" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_quote">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.hmlife.app" android:targetClass="com.hmlife.app.MainActivity"><extra android:name="go" android:value="quote"/></intent>
+  </shortcut>
+  <shortcut android:shortcutId="muslim" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_muslim">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.hmlife.app" android:targetClass="com.hmlife.app.MainActivity"><extra android:name="go" android:value="muslim"/></intent>
+  </shortcut>
+  <shortcut android:shortcutId="diary" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/s_diary">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.hmlife.app" android:targetClass="com.hmlife.app.MainActivity"><extra android:name="go" android:value="diary"/></intent>
+  </shortcut>
+</shortcuts>

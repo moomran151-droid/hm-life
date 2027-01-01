@@ -149,6 +149,40 @@ header{gap:8px}header h1{font-size:19px}header h1 .mut{font-size:11px;white-spac
 #splash li small{color:#7b634f;font-size:12px}
 #splash button{width:100%;border:0;border-radius:99px;padding:13px;background:#4b2f25;color:#fdf8f0;font:600 17px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;animation:up .5s 1.6s both}
 @media(prefers-reduced-motion:reduce){#splash *{animation:none!important}}
+.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px}
+.nowc{flex:0 0 min(100%,300px);scroll-snap-align:start;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.plain{background:none;border:0;padding:0;flex:0 0 auto}
+.thumb,.cv{display:flex;align-items:center;justify-content:center;object-fit:cover;color:#fdf3e1;font-size:9px;line-height:1.2;text-align:center;overflow:hidden;border-radius:4px;box-shadow:0 2px 6px rgba(60,35,18,.35);flex:0 0 auto}
+.thumb{width:42px;height:62px}.cv{width:70px;height:104px;font-size:11px}
+.addc{flex-direction:column;background:var(--card2);color:var(--mut);border:1.5px dashed var(--line);box-shadow:none;font-size:20px}
+.week{display:flex;justify-content:space-between;gap:4px}.week span{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.week i,.cal span{font-style:normal;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);font-size:13px}
+.week small{font-size:10px;color:var(--mut)}.week .ok i,.cal .ok{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.week .now i,.cal .now{border:2px solid var(--acc)}.cal .part{background:var(--line)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;justify-items:center;margin-top:10px}
+.flame{border-radius:99px;font-weight:700}
+.banner{display:flex;align-items:center;background:linear-gradient(110deg,#6f4a33,#8a6246);color:#fbf4ea}
+.banner .grow{display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;color:inherit;text-align:start;padding:0}.banner b{font-size:20px}.banner .ghost{color:inherit}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tiles .card{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;margin:0;min-width:0;color:var(--fg)}
+.mini{display:flex;align-items:flex-end;gap:4px;height:36px;direction:ltr}.mini i{width:9px;border-radius:4px;background:var(--acc)}
+.ring,.arc{border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0);display:flex;align-items:center;justify-content:center;position:relative}
+.ring{width:52px;height:52px}.ring::before,.arc::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--card)}
+.ring{isolation:isolate}.ring::before{z-index:-1}
+.arc{width:180px;height:180px;margin:0 auto 12px}.arc div{position:relative;display:flex;flex-direction:column}
+.kvs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}.kv{flex:1 1 90px;background:var(--card2);border-radius:12px;padding:8px;text-align:center;min-width:0}.kv small{display:block;color:var(--mut);font-size:12px}
+.medal{width:64px;height:64px;flex:0 0 auto}.medal circle{fill:#d5c6b2;stroke:#b3a08a;stroke-width:2}.medal .in{fill:#e6dac8}.medal .rib{fill:#b3a08a}.medal text{font:700 13px sans-serif;fill:#7b634f}
+.medal.got circle{fill:#d9a441;stroke:#a5741f}.medal.got .in{fill:#f1cc74}.medal.got .rib{fill:#6f4a33}.medal.got text{fill:#4b2f25}
+.medals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.medals div{display:flex;flex-direction:column;align-items:center;min-width:0}.medals small{color:var(--mut);font-size:11px}
+.hbar{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:8px;margin:5px 0;font-size:13px}
+.vbars{display:flex;align-items:flex-end;gap:2px;height:110px}.vbars span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}.vbars i{width:100%;max-width:26px;border-radius:3px;background:var(--acc)}.vbars i.hi{background:#d9a441}.vbars small{font-size:9px;height:14px;color:var(--mut);white-space:nowrap}
+.gauge{height:10px;border-radius:8px;background:linear-gradient(90deg,var(--line),var(--acc));position:relative;margin:10px 0}.gauge i{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
+.quote p{white-space:pre-line;border-inline-start:3px solid var(--acc);padding-inline-start:10px;margin:0 0 6px;overflow-wrap:anywhere}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:12px}.step button{width:46px;height:46px;border-radius:50%;font-size:22px;flex:0 0 auto}.step input{text-align:center;font-size:22px;font-weight:700}
+.chips{justify-content:center;margin-bottom:10px}
+.crop{position:relative;display:inline-block;max-width:100%;touch-action:none;line-height:0}.crop img{max-width:100%;max-height:56vh;display:block;user-select:none;-webkit-user-drag:none}
+.crop .sel{position:absolute;border:2px solid #ffd27a;box-shadow:0 0 0 2000px rgba(0,0,0,.55);cursor:move}
+.crop .sel b{position:absolute;width:30px;height:30px;border-radius:50%;background:#ffd27a;border:2px solid #4b2f25;margin:-15px}
+.crop{overflow:hidden}
+#cam .view{overflow:hidden}
 </style>
 <div id="app" dir="rtl"><div class="wrap"><div class="sk"></div><br><div class="sk"></div><p class="mut">جارٍ تحميل بياناتك…</p></div></div>
 <div id="splash" role="presentation"></div>
@@ -433,23 +467,23 @@ A.surah=i=>{C().surahs[i]=!C().surahs[i];save('core');render()};
 A.khatma=()=>{C().rewards.push(today());C().surahs={};save('core');toast(L('مبارك الختمة','Khatma saved'));render()};
 A.times=()=>{const c=C();sheet(L('مواقيت الصلاة','Prayer times'),`<p class="mut">${L('اكتب مواقيت مدينتك. التذكير يظهر والتطبيق مفتوح فقط.','Enter your city’s times. Reminders show only while the app is open.')}</p>`+PR().map((n,i)=>inp('t'+i,n,c.times[i],'time')).join('')+`<label class="row"><input type="checkbox" id="rm" ${c.remind?'checked':''}>${L('تفعيل التذكير','Enable reminder')}</label>`,()=>{c.times=c.times.map((x,i)=>V('t'+i)||x);c.remind=$('#rm').checked;save('core');return true})};
 /* ---------- reader ---------- */
-A.book=id=>{shot={};const b=books().find(x=>x.id===id)||{title:'',author:'',pages:'',page:0,status:'reading',rating:0};
+A.book=id=>{shot={};$('#b3')?.remove();const b=books().find(x=>x.id===id)||{title:'',author:'',pages:'',page:0,status:'reading',rating:0};
  bookNow=b;sheet(id?b.title:L('كتاب جديد','New book'),inp('bt',L('العنوان','Title'),b.title)+inp('ba',L('المؤلف','Author'),b.author)+`<p class="mut">${L('صوّر الكتاب من كل جهة (اختياري)','Photograph each side (optional)')}</p><div class="faces" id="bfaces">${faceBtns(b)}</div>`+inp('bp',L('عدد الصفحات','Pages'),b.pages,'number')+inp('bc',L('الصفحة الحالية','Current page'),b.page,'number')+sel('bs',L('الحالة','Status'),[['reading',L('أقرؤه الآن','Reading')],['next',L('في المكتبة','On shelf')],['done',L('أنهيته','Finished')],['wish',L('أريد شراءه','Wishlist')]],b.status)+
- `<h2>${L('بعد القراءة','Reflection')}</h2>`+sel('br',L('التقييم من ٥','Rating'),[0,1,2,3,4,5].map(n=>[n,n?N(n)+' / '+N(5):L('بلا تقييم','None')]),b.rating)+inp('bm',L('مزاجي أثناء القراءة','My mood'),b.mood)+inp('bw',L('كلمتي المفضلة','Favorite word'),b.word)+inp('bn',L('جملتي المفضلة','Favorite sentence'),b.line)+inp('bg',L('صفحتي المفضلة','Favorite page'),b.fav,'number')+`<label>${L('مراجعتي','My review')}<textarea id="bv">${esc(b.review)}</textarea></label><label>${L('اقتباسات وملاحظات (كل واحد في سطر)','Quotes and notes, one per line')}<textarea id="bq" rows="4">${esc(b.quotes)}</textarea></label>`+(id?btn('delBook',L('حذف الكتاب','Delete book'),id,'danger'):''),
+ `<h2>${L('بعد القراءة','Reflection')}</h2>`+sel('br',L('التقييم من ٥','Rating'),[0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5].map(n=>[n,n?N(n,1)+' / '+N(5):L('بلا تقييم','None')]),b.rating)+inp('bm',L('مزاجي أثناء القراءة','My mood'),b.mood)+inp('bw',L('كلمتي المفضلة','Favorite word'),b.word)+inp('bn',L('جملتي المفضلة','Favorite sentence'),b.line)+inp('bg',L('صفحتي المفضلة','Favorite page'),b.fav,'number')+`<label>${L('مراجعتي','My review')}<textarea id="bv">${esc(b.review)}</textarea></label><label>${L('اقتباسات وملاحظات (كل واحد في سطر)','Quotes and notes, one per line')}<textarea id="bq" rows="4">${esc(b.quotes)}</textarea></label>`+(id?btn('delBook',L('حذف الكتاب','Delete book'),id,'danger'):''),
  async()=>{const title=V('bt');if(!title)return fail(L('اكتب عنوان الكتاب.','Enter a title.'));const nid=id||uid(),st=V('bs'),o={...b,...shot,id:nid,title,author:V('ba'),pages:num('bp')||0,page:num('bc')||0,status:st,done:st==='done'?b.done||today():'',rating:+V('br'),mood:V('bm'),word:V('bw'),line:V('bn'),fav:V('bg'),review:V('bv'),quotes:V('bq')};doc('book-'+nid,o);D['book-'+nid].v=o;save('book-'+nid);return true})};
 A.delBook=id=>confirmDo(L('حذف الكتاب؟','Delete book?'),()=>{D['book-'+id].v.del=true;save('book-'+id)});
-A.cont=id=>sheet(L('أكمل القراءة','Continue reading'),`<div class="list">${btn('start',L('جلسة حرة','Free session'),'read|'+id+'|free','pri')}${btn('start',L('جلسة بمؤقت ','Timed session ')+dur(C().pomo),'read|'+id+'|timed')}${btn('log',L('إدخال يدوي','Manual entry'),'read|'+id)}</div>`);
 const thick=pages=>Math.max(28,Math.min(64,(+pages||200)/8));
-const bookBtn=b=>{const img=safeImg(b.spine);return `<button class="book" data-act="pull" data-a="${b.id}" aria-label="${esc(b.title)}" style="width:${Math.round(thick(b.pages)*.7+10)}px;${img?`background-image:url(${b.spine})`:'background-color:'+bookColor(b.id)+';color:#fdf3e1'}">${img?'':`<span>${esc(b.title)}</span>`}</button>`};
+const depth=b=>b.r_spine?Math.round(Math.max(18,Math.min(100,300*b.r_spine))):thick(b.pages);
+const bookBtn=b=>{const img=safeImg(b.spine);return `<button class="book" data-act="pull" data-a="${b.id}" aria-label="${esc(b.title)}" style="width:${Math.round(depth(b)*.7+10)}px;${img?`background-image:url(${b.spine})`:'background-color:'+bookColor(b.id)+';color:#fdf3e1'}">${img?'':`<span>${esc(b.title)}</span>`}</button>`};
 const bookColor=id=>['#7a3b2e','#2f4a42','#33405c','#8a5a2b','#5c3552','#4b2f25'][[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0)%6];
 const overlay=(id,html)=>{let d=$('#'+id);if(d)d.remove();d=document.createElement('dialog');d.id=id;d.dir=C().lang==='en'?'ltr':'rtl';d.innerHTML=html;document.body.append(d);d.showModal();return d};
 A.pull=(id,el)=>{const b=books().find(x=>x.id===id);if(!b)return;
- const W=200,H=300,T2=thick(b.pages),col=bookColor(b.id),img=safeImg(b.cover);
+ const H=300,W=b.r_cover?Math.round(Math.max(150,Math.min(260,H*b.r_cover))):200,T2=depth(b),col=bookColor(b.id),img=safeImg(b.cover);
  const pic=(k,fallback)=>safeImg(b[k])?`background:url(${b[k]}) center/100% 100%`:fallback;
  const st={reading:L('أقرؤه الآن','Reading'),next:L('في المكتبة','On shelf'),done:L('أنهيته','Finished'),wish:L('أريد شراءه','Wishlist')}[b.status]||'';
  const line=(t,v)=>v?`<p><small>${t}</small><br>${esc(v)}</p>`:'';
  const face=(w,h,t,cls,style,body='')=>`<div class="${cls}" style="width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;transform:${t};${style}">${body}</div>`;
- const d=overlay('b3',`<div class="stage"><div class="fly"><div class="cube">${
+ const d=overlay('b3',`<div class="stage"><div class="fly"><div class="cube" style="width:${W}px">${
   face(W,H,`translateZ(${T2/2}px)`,'face',img?`background-image:url(${b.cover});background-size:100% 100%`:`background-color:${col}`,img?'':`<b style="font-size:24px">${esc(b.title)}</b><span>${esc(b.author)}</span>`)+
   face(W,H,`rotateY(180deg) translateZ(${T2/2}px)`,'face',pic('back',`background-color:${col}`),safeImg(b.back)?'':`<b>${esc(b.title)}</b>`)+
   face(T2,H,`rotateY(90deg) translateZ(${W/2}px)`,'face',pic('spine',`background-color:${col}`)+';padding:0',safeImg(b.spine)?'':`<b style="writing-mode:vertical-rl;font-size:14px;max-height:100%;overflow:hidden">${esc(b.title)}</b>`)+
@@ -459,7 +493,7 @@ A.pull=(id,el)=>{const b=books().find(x=>x.id===id);if(!b)return;
  <small>${L('اسحب لتدوير الكتاب','Drag to rotate')}</small>
  <div class="row">${[['front',L('الغلاف','Front'),0,0],['spine',L('الكعب','Spine'),0,-90],['back',L('الظهر','Back'),0,180],['top',L('من فوق','Top'),-70,-20]].map(v=>`<button type="button" data-v="${v[2]},${v[3]}">${v[1]}</button>`).join('')}</div>
  <div class="row"><button type="button" class="more">${L('التفاصيل والقراءة','Details')}</button><button type="button" class="x">${L('رجّعه للرف','Put back')}</button></div>
- <div class="info"><h3>${esc(b.title)}</h3>${b.author?`<small>${esc(b.author)}</small>`:''}<p>${st}${b.pages?` · ${N(b.page||0)}/${N(b.pages)} ${L('صفحة','pages')}`:''}${+b.rating?` · ${'★'.repeat(+b.rating)}`:''}</p>${b.pages?`<div class="bar"><i style="width:${Math.min(100,(b.page||0)/b.pages*100)}%"></i></div>`:''}${line(L('مراجعتي','My review'),b.review)+line(L('اقتباسات وملاحظات','Quotes and notes'),b.quotes)+line(L('جملتي المفضلة','Favorite sentence'),b.line)+line(L('كلمتي المفضلة','Favorite word'),b.word)+line(L('صفحتي المفضلة','Favorite page'),b.fav)+line(L('مزاجي أثناء القراءة','My mood'),b.mood)}${b.review||b.quotes||b.line?'':`<p><small>${L('اكتب مراجعتك واقتباساتك من «التفاصيل والقراءة» وهتظهر هنا.','Add a review and quotes from Details to see them here.')}</small></p>`}</div>`);
+ <div class="info"><h3>${esc(b.title)}</h3>${b.author?`<small>${esc(b.author)}</small>`:''}<p>${st}${b.pages?` · ${N(b.page||0)}/${N(b.pages)} ${L('صفحة','pages')}`:''}${+b.rating?` · ${'★'.repeat(Math.floor(b.rating))+(b.rating%1?'½':'')}`:''}</p>${b.pages?`<div class="bar"><i style="width:${Math.min(100,(b.page||0)/b.pages*100)}%"></i></div>`:''}${line(L('مراجعتي','My review'),b.review)+bookQuotes(b).map(q=>`<p class="quote">${esc(q.t)}</p>`).join('')+line(L('جملتي المفضلة','Favorite sentence'),b.line)+line(L('كلمتي المفضلة','Favorite word'),b.word)+line(L('صفحتي المفضلة','Favorite page'),b.fav)+line(L('مزاجي أثناء القراءة','My mood'),b.mood)}${b.review||b.line||bookQuotes(b).length?'':`<p><small>${L('اكتب مراجعتك واقتباساتك من «التفاصيل والقراءة» وهتظهر هنا.','Add a review and quotes from Details to see them here.')}</small></p>`}</div>`);
  const fly=d.querySelector('.fly'),cube=d.querySelector('.cube'),stage=d.querySelector('.stage');
  let rx=-8,ry=-90,px=null,py=0;const turn=()=>cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
  const from=()=>{const a=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return `translate(${a.left+a.width/2-s.left-s.width/2}px,${a.top+a.height/2-s.top-s.height/2}px) scale(${a.height/H})`};
@@ -475,26 +509,165 @@ A.pull=(id,el)=>{const b=books().find(x=>x.id===id);if(!b)return;
 let shot={};
 const FACES=[['cover','الغلاف','Front'],['back','الظهر','Back'],['spine','الكعب','Spine'],['edge','جنب الورق','Page edge'],['top','من فوق','Top'],['bottom','من تحت','Bottom']];
 const faceBtns=b=>FACES.map(f=>{const src=safeImg(shot[f[0]]||b[f[0]]);return `<button type="button" data-act="shoot" data-a="${f[0]}">${src?`<img src="${src}" alt="">`:'<i>📷</i>'}${L(f[1],f[2])}</button>`}).join('');
-A.shoot=async key=>{const f=FACES.find(x=>x[0]===key),T2=thick($('#bp').value),r=key==='cover'||key==='back'?2/3:key==='spine'||key==='edge'?T2/300:200/T2;
- const out=r<1?[Math.round((r<.5?480:540)*r),r<.5?480:540]:[360,Math.round(360/r)];
- const d=overlay('cam',`<b>${L(f[1],f[2])}</b><div class="view" style="aspect-ratio:${r};width:min(100%,${Math.round(56*r)}vh)"><video autoplay muted playsinline></video></div><p class="msg" role="status">${L('املأ الإطار بالجزء ده من الكتاب','Fill the frame with this side of the book')}</p><div class="row"><button type="button" class="go">${L('التقط الصورة','Capture')}</button><label class="gal"><button type="button">${L('من المعرض','Gallery')}</button><input type="file" accept="image/*" hidden></label><button type="button" class="x">${L('إلغاء','Cancel')}</button></div>`);
+/* find the book inside the photo: compare every pixel with the colour around the border */
+function findBox(cv){const w=160,h=Math.max(1,Math.round(cv.height*w/cv.width)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(cv,0,0,w,h);const d=x.getImageData(0,0,w,h).data,px=(i,j)=>{const k=(j*w+i)*4;return[d[k],d[k+1],d[k+2]]};
+ const edge=[];for(let i=0;i<w;i++)edge.push(px(i,0),px(i,h-1));for(let j=0;j<h;j++)edge.push(px(0,j),px(w-1,j));
+ const bg=[0,1,2].map(n=>edge.map(p=>p[n]).sort((a,b)=>a-b)[edge.length>>1]),cols=Array(w).fill(0),rows=Array(h).fill(0);
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const p=px(i,j);if(Math.abs(p[0]-bg[0])+Math.abs(p[1]-bg[1])+Math.abs(p[2]-bg[2])>70){cols[i]++;rows[j]++}}
+ /* longest run of columns/rows that are mostly book */
+ const run=a=>{const min=Math.max(...a)*.45;let best=[0,0],s=-1;a.concat(0).forEach((v,i)=>{if(v>min){if(s<0)s=i}else if(s>=0){if(i-s>best[1]-best[0])best=[s,i];s=-1}});return best};
+ const[x0,x1]=run(cols),[y0,y1]=run(rows),bw=(x1-x0)/w,bh=(y1-y0)/h;
+ return bw>.06&&bh>.15&&bw*bh<.96?{x:x0/w,y:y0/h,w:bw,h:bh,auto:true}:{x:.08,y:.06,w:.84,h:.88,auto:false}}
+A.shoot=async key=>{const f=FACES.find(x=>x[0]===key);
+ const d=overlay('cam',`<b>${L(f[1],f[2])}</b><div class="view" style="aspect-ratio:3/4;width:min(100%,45vh)"><video autoplay muted playsinline></video></div><p class="msg" role="status">${L('صوّر الجزء ده على خلفية سادة ومختلفة عن لونه','Photograph this side on a plain, contrasting background')}</p><div class="row"><button type="button" class="go">${L('التقط الصورة','Capture')}</button><button type="button" class="pick">${L('من المعرض','Gallery')}</button><input type="file" accept="image/*" hidden><button type="button" class="x">${L('إلغاء','Cancel')}</button></div>`);
  const v=d.querySelector('video'),go=d.querySelector('.go'),file=d.querySelector('input');let stream;
- const stop=()=>{stream&&stream.getTracks().forEach(t=>t.stop());d.remove()};
- const keep=(src,w,h)=>{const cw=Math.min(w,h*r),ch=cw/r,c=document.createElement('canvas');c.width=out[0];c.height=out[1];c.getContext('2d').drawImage(src,(w-cw)/2,(h-ch)/2,cw,ch,0,0,c.width,c.height);shot[key]=c.toDataURL('image/jpeg',.72);const g=$('#bfaces');if(g)g.innerHTML=faceBtns(bookNow);stop()};
- d.oncancel=e=>{e.preventDefault();stop()};d.querySelector('.x').onclick=stop;d.querySelector('.gal button').onclick=()=>file.click();
- file.onchange=()=>{const img=new Image(),u=URL.createObjectURL(file.files[0]);img.onload=()=>{keep(img,img.width,img.height);URL.revokeObjectURL(u)};img.onerror=()=>d.querySelector('.msg').textContent=L('تعذّرت قراءة الصورة.','Could not read the image.');img.src=u};
- go.onclick=()=>{if(v.videoWidth)keep(v,v.videoWidth,v.videoHeight)};
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});if(!d.isConnected)return stream.getTracks().forEach(t=>t.stop());v.srcObject=stream}
+ const off=()=>stream&&stream.getTracks().forEach(t=>t.stop()),stop=()=>{off();d.remove()};
+ const edit=(src,w,h)=>{off();const k=Math.min(1,1400/Math.max(w,h)),full=document.createElement('canvas');full.width=Math.round(w*k);full.height=Math.round(h*k);full.getContext('2d').drawImage(src,0,0,full.width,full.height);let box=findBox(full);
+  d.innerHTML=`<b>${L('ضبط المقاس','Fit the size')} · ${L(f[1],f[2])}</b><div class="crop" dir="ltr"><img alt="" src="${full.toDataURL('image/jpeg',.85)}"><div class="sel">${['0 0','1 0','0 1','1 1'].map(c=>{const[a,b]=c.split(' ');return `<b data-c="${c}" style="left:${a*100}%;top:${b*100}%"></b>`}).join('')}</div></div><p class="msg" role="status">${box.auto?L('ضبطنا المقاس تلقائيًا. عدّل الأركان لو محتاج.','Size detected. Adjust the corners if needed.'):L('اسحب الأركان على حدود الكتاب.','Drag the corners to the book edges.')}</p><div class="row"><button type="button" class="use">${L('تمام','Use')}</button><button type="button" class="again">${L('صوّر تاني','Retake')}</button><button type="button" class="x">${L('إلغاء','Cancel')}</button></div>`;
+  const wrap=d.querySelector('.crop'),sel=d.querySelector('.sel'),paint=()=>Object.assign(sel.style,{left:box.x*100+'%',top:box.y*100+'%',width:box.w*100+'%',height:box.h*100+'%'});paint();
+  let drag=null;const cl=(a,b,c)=>Math.max(b,Math.min(c,a));
+  wrap.onpointerdown=e=>{if(!e.target.closest('.sel'))return;drag={c:e.target.dataset.c,x:e.clientX,y:e.clientY,b:{...box}};wrap.setPointerCapture(e.pointerId)};
+  wrap.onpointermove=e=>{if(!drag)return;const r=wrap.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width,dy=(e.clientY-drag.y)/r.height,o=drag.b;
+   if(!drag.c){box.x=cl(o.x+dx,0,1-o.w);box.y=cl(o.y+dy,0,1-o.h)}else{const[a,b]=drag.c.split(' ').map(Number);let x0=o.x,x1=o.x+o.w,y0=o.y,y1=o.y+o.h;a?x1=cl(x1+dx,x0+.04,1):x0=cl(x0+dx,0,x1-.04);b?y1=cl(y1+dy,y0+.04,1):y0=cl(y0+dy,0,y1-.04);box={x:x0,y:y0,w:x1-x0,h:y1-y0}}paint()};
+  wrap.onpointerup=wrap.onpointercancel=()=>drag=null;
+  d.querySelector('.x').onclick=stop;d.querySelector('.again').onclick=()=>{d.remove();A.shoot(key)};
+  d.querySelector('.use').onclick=()=>{const sw=box.w*full.width,sh=box.h*full.height,s=Math.min(1,460/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.max(8,Math.round(sw*s));c.height=Math.max(8,Math.round(sh*s));c.getContext('2d').drawImage(full,box.x*full.width,box.y*full.height,sw,sh,0,0,c.width,c.height);
+   shot[key]=c.toDataURL('image/jpeg',.72);shot['r_'+key]=+(sw/sh).toFixed(4);const g=$('#bfaces');if(g)g.innerHTML=faceBtns(bookNow);stop()}};
+ d.oncancel=e=>{e.preventDefault();stop()};d.querySelector('.x').onclick=stop;d.querySelector('.pick').onclick=()=>file.click();
+ file.onchange=()=>{if(!file.files[0])return;const img=new Image(),u=URL.createObjectURL(file.files[0]);img.onload=()=>{edit(img,img.width,img.height);URL.revokeObjectURL(u)};img.onerror=()=>d.querySelector('.msg').textContent=L('تعذّرت قراءة الصورة.','Could not read the image.');img.src=u};
+ go.onclick=()=>{if(v.videoWidth)edit(v,v.videoWidth,v.videoHeight)};
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false});if(!d.isConnected||!v.isConnected)return off();v.srcObject=stream}
  catch(e){go.hidden=true;d.querySelector('.msg').textContent=L('تعذّر فتح الكاميرا. اسمح للتطبيق باستخدامها، أو اختر صورة من المعرض.','Could not open the camera. Allow camera access or pick from the gallery.')}};
 let bookNow={};
-function reader(){const c=C(),all=books(),shelf=all.filter(b=>b.status!=='wish'),now=all.filter(b=>b.status==='reading'),wish=all.filter(b=>b.status==='wish');
+
+/* ---------- reader: goal & streak, sessions, quotes, statistics, medals ---------- */
+const rdays=()=>byDay('read'), goalMin=()=>C().readGoal||15;
+const metDay=(m,k)=>(m[k]||0)>=goalMin();
+const rstreak=()=>{const m=rdays();return streak(k=>metDay(m,k))};
+const rbest=()=>{const m=rdays();let best=0,run=0,prev='';Object.keys(m).filter(k=>metDay(m,k)).sort().forEach(k=>{run=prev&&add(prev,1)===k?run+1:1;prev=k;best=Math.max(best,run)});return best};
+const MEDALS=[[3,'البداية','First steps'],[7,'المواظبة','Regular'],[30,'الرسوخ','Rooted'],[60,'الثبات','Steadfast'],[100,'المئة','Centurion'],[365,'سنة كاملة','Full year']];
+const coin=(n,got)=>`<svg viewBox="0 0 64 64" class="medal${got?' got':''}" aria-hidden="true"><path class="rib" d="M20 38l-6 22 10-5 6 8 5-22M44 38l6 22-10-5-6 8-5-22"/><circle cx="32" cy="26" r="22"/><circle cx="32" cy="26" r="16" class="in"/><text x="32" y="31" text-anchor="middle">${N(n)}</text></svg>`;
+const stepper=(id,val,step,min,max)=>`<div class="step"><button type="button" data-act="stepv" data-a="${id}:${-step}:${min}:${max}" aria-label="-">−</button><input id="${id}" type="number" inputmode="numeric" value="${val}"><button type="button" data-act="stepv" data-a="${id}:${step}:${min}:${max}" aria-label="+">+</button></div>`;
+A.stepv=a=>{const[id,d,min,max]=a.split(':'),i=$('#'+id);i.value=Math.min(+max,Math.max(+min,(+i.value||0)+ +d));i.dispatchEvent(new Event('input'))};
+const pagesPerMin=()=>{const s=sessions('read').filter(x=>x.pages>0&&x.min>0);return s.length?sum(s,'pages')/sum(s):0.7};
+const leftTime=b=>b.pages>b.page?dur((b.pages-b.page)/pagesPerMin()):'';
+const pct=b=>b.pages?Math.min(100,Math.round((b.page||0)/b.pages*100)):0;
+const thumb=(b,cls='thumb')=>safeImg(b.cover)?`<img class="${cls}" src="${b.cover}" alt="">`:`<span class="${cls}" style="background:${bookColor(b.id)}">${esc(b.title)}</span>`;
+const week=()=>{const m=rdays(),t=today(),start=add(t,-dt(t).getDay());return `<div class="week">${Array.from({length:7},(_,i)=>{const k=add(start,i),ok=metDay(m,k);return `<span class="${ok?'ok':k===t?'now':''}"><i>${ok?'✓':N(dt(k).getDate())}</i><small>${F(k,{weekday:'short'})}</small></span>`}).join('')}</div>`};
+function goalCard(){const n=rstreak(),done=rdays()[today()]||0;
+ return `<div class="card span"><div class="row"><b class="grow">${L('هدف القراءة اليومي','Daily reading goal')} ${btn('goalPick','✎','','ghost')}</b><button class="flame" data-act="sub" data-a="streak" aria-label="${L('المداومة','Streak')}">🔥 ${N(n)}</button></div><p class="mut">${done>=goalMin()?L('أتممت هدف اليوم، أحسنت!','Today’s goal done!'):n?L('لديك مداومة، لا تخسرها اليوم!','Keep your streak alive today!'):L('ابدأ مداومتك بجلسة قراءة اليوم.','Start a streak with a session today.')} <span dir="ltr">${N(done)}/${N(goalMin())}</span> ${L('دقيقة','min')}</p>${week()}</div>`}
+A.goalPick=()=>{sheet(L('كم دقيقة تريد أن تقرأ يوميًا؟','How many minutes a day?'),stepper('rg',goalMin(),5,1,600)+`<div class="row chips">${[10,15,30,60].map(n=>btn('setv',N(n),'rg:'+n)).join('')}</div><p class="note" id="est"></p>`+`<label>${L('هدف الكتب في السنة','Books per year')}<input id="yg" type="number" value="${C().yearGoal}"></label>`,()=>{const a=num('rg',1,600),b=num('yg',1,1000);if(!a||!b)return fail(L('اكتب أرقامًا أكبر من صفر.','Enter numbers above zero.'));C().readGoal=a;C().yearGoal=b;save('core');return true});
+ const est=()=>{const p=(+$('#rg').value||0)*365*pagesPerMin();$('#est').textContent=L('✨ بهذا القدر يوميًا تنهي تقريبًا ','✨ At this pace you finish about ')+N(p/250)+L(' كتابًا في السنة.',' books a year.')};$('#rg').oninput=est;est()};
+A.goals=A.goalPick;
+A.setv=a=>{const[id,v]=a.split(':');$('#'+id).value=v;$('#'+id).dispatchEvent(new Event('input'))};
+A.sub=v=>{tab.reader=v;view='reader';render();scrollTo(0,0)};
+function monthBanner(){const t=today(),d=dt(t);d.setDate(0);const last=key(d),mk=last.slice(0,7),s=sessions('read',mk+'-01',last);
+ if(!s.length||ls.get('hm.banner')===mk)return '';
+ return `<div class="card span banner"><button class="grow" data-act="sub" data-a="rstats"><small>${F(last,{month:'long',year:'numeric'})}</small><b>${L('شهرك من القراءة','Your month in reading')}</b><span>${dur(sum(s))} · ${N(sum(s,'pages'))} ${L('صفحة','pages')} · ${N(new Set(s.map(x=>x.d)).size)} ${L('يوم','days')}</span></button>${btn('noBanner','✕',mk,'ghost')}</div>`}
+A.noBanner=m=>{ls.set('hm.banner',m);render()};
+function nowCards(all){const now=all.filter(b=>b.status==='reading');
+ return `<div class="card span"><div class="row"><h2 class="grow">${L('أقرأ الآن','Reading now')}</h2>${btn('book','＋ '+L('أضف كتاب','Add book'),'','ghost')}</div><div class="hscroll">${now.map(b=>`<div class="nowc"><div class="row" style="flex-wrap:nowrap"><button class="plain" data-act="pull" data-a="${b.id}" aria-label="${esc(b.title)}">${thumb(b)}</button><span class="grow"><b>${esc(b.title)}</b><br><span class="mut">${N(b.page||0)}/${N(b.pages)} ${L('صفحة','pages')}</span>${leftTime(b)?`<br><span class="mut">${L('متبقي ','left ')}${leftTime(b)}</span>`:''}</span>${btn('opts','⋯',b.id,'ghost')}</div><div class="row" style="flex-wrap:nowrap"><div class="bar grow"><i style="width:${pct(b)}%"></i></div><small>${N(pct(b))}٪</small>${btn('cont',b.page?L('أكمل','Continue'):L('ابدأ','Start'),b.id,'pri')}</div></div>`).join('')||empty(L('لا يوجد كتاب قيد القراءة.','Nothing in progress.'))}</div></div>`}
+function nextRow(all){const next=all.filter(b=>b.status==='next');
+ return `<div class="card span"><h2>${L('التالي في قائمتي','Next on my list')}</h2><div class="hscroll covers">${next.map(b=>`<button class="plain" data-act="pull" data-a="${b.id}" aria-label="${esc(b.title)}">${thumb(b,'cv')}</button>`).join('')}<button class="cv addc" data-act="book" data-a="">＋<small>${L('أضف','Add')}</small></button></div></div>`}
+const CH=()=>[[1,L('كتاب واحد','One book')],[3,L('ثلاثة كتب','Three books')],[5,L('خمسة كتب','Five books')],[10,L('عشرة كتب','Ten books')]];
+const monthDone=()=>books().filter(b=>(b.done||'').startsWith(today().slice(0,7))).length;
+function tiles(all){const t=today(),m=rdays(),days=Array.from({length:7},(_,i)=>add(t,i-6)),mx=Math.max(1,...days.map(k=>m[k]||0)),fin=all.filter(b=>(b.done||'').startsWith(t.slice(0,4))).length,goal=C().yearGoal,rest=Math.round((dt(t.slice(0,4)+'-12-31')-dt(t))/864e5),ch=C().challenge,mine=ch&&ch.m===t.slice(0,7)?ch.n:0;
+ return `<h2 class="span" style="margin:4px 0">${L('تابع تقدمك','Your progress')}</h2><div class="span tiles">
+ <button class="card" data-act="sub" data-a="rstats"><b>${L('الإحصائيات','Statistics')}</b><span class="mut">${L('وقت القراءة','Reading time')}</span><span class="big">${dur(sum(sessions('read')))}</span><span class="mini">${days.map(k=>`<i style="height:${Math.max(3,(m[k]||0)/mx*34)}px" title="${F(k,{weekday:'short'})}"></i>`).join('')}</span></button>
+ <button class="card" data-act="goalPick"><b>${L('أهداف القراءة','Reading goals')}</b><span class="ring" style="--p:${Math.min(100,fin/goal*100)}">📖</span><span class="big">${N(fin)}/${N(goal)}</span><span class="mut">${N(rest)} ${L('يومًا متبقية','days left')}</span></button>
+ <button class="card" data-act="sub" data-a="challenges"><b>${L('التحديات','Challenges')}</b><span class="big">🏆</span><span class="mut">${mine?N(Math.min(monthDone(),mine))+'/'+N(mine)+L(' هذا الشهر',' this month'):L('اختر تحدي الشهر','Pick a monthly challenge')}</span></button>
+ <button class="card" data-act="sub" data-a="quotes"><b>${L('الاقتباسات','Quotes')}</b><span class="big">❝</span><span class="mut">${N(allQuotes().length)} ${L('اقتباس','quotes')}</span></button></div>`}
+function lastSessions(){const s=sessions('read').sort((a,b)=>(b.d+(b.start||'')).localeCompare(a.d+(a.start||''))).slice(0,5);
+ return s.length?`<div class="card span"><h2>${L('آخر الجلسات','Latest sessions')}</h2><div class="list">${s.map(x=>{const b=books().find(y=>y.id===x.ref);return `<div class="item row"><span class="grow"><b>${dur(x.min)}</b> · ${esc(b?b.title:'')}<br><span class="mut">${F(x.d,{day:'numeric',month:'long'})}${x.pages?' · '+N(x.pages)+L(' صفحة',' pages'):''}</span></span>${btn('delRead','✕',x.id+'|'+x.d,'ghost')}</div>`}).join('')}</div></div>`:''}
+A.delRead=a=>{const[id,k]=a.split('|'),dk='ses-'+k.slice(0,7);confirmDo(L('حذف هذه الجلسة؟','Delete this session?'),()=>{D[dk].v.list.find(s=>s.id===id).del=true;save(dk)})};
+
+/* session sheet: timed, free or manual */
+A.cont=(id,el,mode='timed')=>{const b=books().find(x=>x.id===id);if(!b)return;
+ sheet(L('جلسة قراءة','Reading session'),`<div class="row chips">${[['timed',L('جلسة محددة','Timed')],['free',L('جلسة حرة','Free')],['manual',L('تسجيل يدوي','Manual')]].map(([v,t])=>btn('cmode',t,id+'|'+v,mode===v?'pri':'')).join('')}</div><div class="item row">${thumb(b)}<span><b>${esc(b.title)}</b><br><span class="mut">${N(b.page||0)}/${N(b.pages)}</span></span></div>`+
+ (mode==='timed'?`<p class="mut">${L('كم دقيقة ستقرأ؟','How many minutes?')}</p>`+stepper('sm',goalMin(),5,1,600):mode==='free'?`<p class="mut">${L('المؤقت يعدّ حتى توقفه بنفسك.','The timer counts until you stop it.')}</p>`:`<p class="mut">${L('ما الصفحة التي توقفت عندها؟','Which page did you stop at?')}</p>`+stepper('sp',b.page||0,1,0,b.pages||99999)+`<p class="mut">${L('عدد دقائق الجلسة','Session minutes')}</p>`+stepper('sm',15,5,1,1440)+inp('sd',L('التاريخ','Date'),today(),'date',`max="${today()}"`)),
+ ()=>{if(mode!=='manual'){if(T){toast(L('أنهِ الجلسة الحالية أولًا.','Finish the current session first.'));return true}const m=mode==='timed'?num('sm',1,600):0;if(mode==='timed'&&!m)return fail(L('من ١ إلى ٦٠٠ دقيقة.','1 to 600 minutes.'));T={type:'read',ref:id,limit:m*60,at:Date.now(),acc:0,start:new Date().toTimeString().slice(0,5),d:today()};saveT();view='reader';tab.reader='';return true}
+  const m=num('sm',1,1440),p=num('sp',0,99999),d=V('sd');if(!m||p===null)return fail(L('اكتب الصفحة والدقائق.','Enter page and minutes.'));if(!d||d>today())return fail(L('اختر تاريخًا صحيحًا.','Pick a valid date.'));const read=Math.max(0,p-(b.page||0));addSession({type:'read',ref:id,d,min:m,pages:read});progress(b,read);toast(L('تم الحفظ','Saved'));return true},mode==='manual'?L('حفظ','Save'):L('ابدأ الجلسة','Start session'))};
+A.cmode=a=>{const[id,m]=a.split('|');A.cont(id,null,m)};
+
+/* book options */
+const saveBook=b=>{doc('book-'+b.id,b);D['book-'+b.id].v=b;save('book-'+b.id)};
+const getBook=id=>books().find(x=>x.id===id);
+A.opts=id=>{const b=getBook(id);if(!b)return;sheet(L('خيارات الكتاب','Book options'),`<p><b>${esc(b.title)}</b></p><div class="row chips">${btn('cont','⚡ '+L('جلسة قراءة','Session'),id,'pri')}${btn('quoteAdd','❝ '+L('اقتباس','Quote'),id)}${btn('noteAdd','✎ '+L('ملاحظة','Note'),id)}</div><div class="list">${btn('stat',L('تعديل حالة الكتاب','Change status'),id)}${btn('ptr',L('تعديل مؤشر القراءة','Change page'),id)}${b.status==='done'?btn('reread',L('أقرؤه من جديد','Read again'),id):btn('finished','✓ '+L('أتممت قراءته','Mark as finished'),id)}${btn('share',L('مشاركة','Share'),id)}${btn('book',L('تعديل البيانات والصور','Edit details and photos'),id)}${btn('delBook',L('حذف الكتاب','Delete'),id,'danger')}</div>`)};
+A.stat=id=>{const b=getBook(id);sheet(L('حالة الكتاب','Status'),sel('st',L('الحالة','Status'),[['reading',L('أقرؤه الآن','Reading')],['next',L('التالي في قائمتي','Next')],['done',L('أنهيته','Finished')],['wish',L('أريد شراءه','Wishlist')]],b.status),()=>{const s=V('st');saveBook({...b,status:s,done:s==='done'?b.done||today():''});return true})};
+A.ptr=id=>{const b=getBook(id);sheet(L('مؤشر القراءة','Current page'),stepper('pp',b.page||0,1,0,b.pages||99999),()=>{const p=num('pp',0,99999);if(p===null)return fail(L('اكتب رقم صفحة.','Enter a page.'));saveBook({...b,page:b.pages?Math.min(p,b.pages):p});return true})};
+A.finished=id=>{const b=getBook(id);saveBook({...b,status:'done',done:today(),page:b.pages||b.page});toast(L('مبروك! أضف تقييمك.','Congrats! Add your review.'));A.book(id)};
+A.reread=id=>{const b=getBook(id);saveBook({...b,status:'reading',page:0,done:'',times:(b.times||1)+1});close();render()};
+async function shareText(t){try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(t);toast(L('تم النسخ','Copied'))}catch(e){sheet(L('انسخ النص','Copy the text'),`<textarea rows="5" readonly>${esc(t)}</textarea>`)}}
+A.share=id=>{const b=getBook(id);shareText(`${b.title}${b.author?' — '+b.author:''}\n${b.status==='done'?L('أتممت قراءته','Finished'):L('وصلت إلى صفحة ','On page ')+N(b.page||0)}${+b.rating?'\n'+'★'.repeat(Math.floor(b.rating)):''}`)};
+
+/* quotes: stored on the book as a list; old free text is still shown */
+const bookQuotes=b=>[...(b.ql||[]),...String(b.quotes||'').split('\n').map(s=>s.trim()).filter(Boolean).map((t,i)=>({id:'old'+i,t,old:true,fav:(b.qf||[]).includes(t)}))].map(q=>({...q,book:b}));
+const allQuotes=()=>books().flatMap(bookQuotes).sort((a,b)=>String(b.d||'').localeCompare(String(a.d||'')));
+const quoteCard=q=>`<div class="item quote"><p>${esc(q.t)}</p><small>${q.d?F(q.d,{day:'numeric',month:'long',year:'numeric'}):''}${q.p?' · '+L('صفحة ','p. ')+N(q.p):''}${q.note?' · '+L('ملاحظة','note'):''}</small><div class="row">${thumb(q.book)}<span class="grow"><b>${esc(q.book.title)}</b><br><span class="mut">${esc(q.book.author)}</span></span></div><div class="row">${btn('qfav',q.fav?'♥':'♡',q.book.id+'|'+q.id,'ghost')}${btn('qshare',L('مشاركة','Share'),q.book.id+'|'+q.id,'ghost')}${btn('qdel',L('حذف','Delete'),q.book.id+'|'+q.id,'ghost danger')}</div></div>`;
+const addEntry=(id,note)=>{const b=getBook(id);sheet(note?L('أضف ملاحظة','Add note'):L('أضف اقتباس','Add quote'),`<p class="mut">${esc(b.title)}</p><label>${note?L('اكتب ملاحظتك','Your note'):L('اكتب الاقتباس','The quote')}<textarea id="qt" rows="4"></textarea></label><p class="mut">${L('رقم الصفحة','Page number')}</p>`+stepper('qp',b.page||0,1,0,b.pages||99999),()=>{const t=V('qt');if(!t)return fail(L('اكتب النص أولًا.','Write something first.'));saveBook({...b,ql:[...(b.ql||[]),{id:uid(),t,p:num('qp',0,99999)||0,d:today(),note:!!note}]});toast(L('تمت الإضافة','Added'));return true},L('أضف','Add'))};
+A.quoteAdd=id=>addEntry(id,false);A.noteAdd=id=>addEntry(id,true);
+const qfind=a=>{const[bid,qid]=a.split('|'),b=getBook(bid);return[b,bookQuotes(b).find(q=>q.id===qid)]};
+A.qfav=a=>{const[b,q]=qfind(a);if(q.old){const f=new Set(b.qf||[]);f.has(q.t)?f.delete(q.t):f.add(q.t);saveBook({...b,qf:[...f]})}else saveBook({...b,ql:b.ql.map(x=>x.id===q.id?{...x,fav:!x.fav}:x)});render()};
+A.qshare=a=>{const[b,q]=qfind(a);shareText(`«${q.t}»\n${b.title}${b.author?' — '+b.author:''}${q.p?'\n'+L('صفحة ','p. ')+N(q.p):''}`)};
+A.qdel=a=>{const[b,q]=qfind(a);confirmDo(L('حذف الاقتباس؟','Delete quote?'),()=>saveBook(q.old?{...b,quotes:String(b.quotes).split('\n').filter(s=>s.trim()!==q.t).join('\n')}:{...b,ql:b.ql.filter(x=>x.id!==q.id)}))};
+
+/* sub pages */
+const subHead=t=>`<div class="row span">${btn('sub','→ '+L('رجوع','Back'),'')}<h2 class="grow" style="margin:0">${t}</h2></div>`;
+const bars=(rows,fmt)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(([l,v])=>`<div class="hbar"><span>${l}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><b>${fmt?fmt(v):N(v)}</b></div>`).join('')};
+const vbars=(vals,labels,hi)=>{const mx=Math.max(1,...vals);return `<div class="vbars" dir="ltr">${vals.map((v,i)=>`<span><i class="${i===hi?'hi':''}" style="height:${v?Math.max(4,v/mx*90):2}px"></i><small>${labels[i]??''}</small></span>`).join('')}</div>`};
+const kv=(t,v)=>`<div class="kv"><small>${t}</small><b>${v}</b></div>`;
+function streakPage(){const m=rdays(),t=today(),done=m[t]||0,n=rstreak(),next=MEDALS.find(x=>x[0]>n)||MEDALS[MEDALS.length-1],best=rbest();
+ const first=dt(t.slice(0,7)+'-01');first.setMonth(first.getMonth()+monthOffR);const fk=key(first),len=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+ return `<div class="grid">${subHead(L('المداومة','Streak'))}<div class="card span" style="text-align:center"><div class="arc" style="--p:${Math.min(100,done/goalMin()*100)}"><div><small>${L('اليوم','Today')}</small><b class="big">${dur(done)}</b><small>${L('من هدفك ','of your ')}${dur(goalMin())}</small></div></div><div class="kvs">${kv(L('المداومة الحالية','Current'),'🔥 '+N(n))}${kv(L('أفضل مداومة','Best'),'🏆 '+N(best))}${kv(L('أيام القراءة','Reading days'),'📅 '+N(Object.keys(m).length))}</div></div>
+ <div class="card span row">${coin(next[0],n>=next[0])}<div class="grow"><small class="mut">${L('التحدي الحالي','Current challenge')}</small><br><b>${L('وسام '+next[1],next[2]+' medal')}</b><div class="bar"><i style="width:${Math.min(100,n/next[0]*100)}%"></i></div><small>${n>=next[0]?L('حصلت عليه','Earned'):L('متبقي ','')+N(next[0]-n)+L(' يومًا',' days left')}</small></div></div>
+ <div class="card span"><div class="row">${btn('mon','‹','-1')}<b class="grow" style="text-align:center">${F(fk,{month:'long',year:'numeric'})}</b>${btn('mon','›','1')}</div><div class="cal">${Array.from({length:7},(_,i)=>`<small>${F(add('2023-01-01',i),{weekday:'narrow'})}</small>`).join('')}${'<span></span>'.repeat(dt(fk).getDay())}${Array.from({length:len},(_,i)=>{const k=add(fk,i);return `<span class="${metDay(m,k)?'ok':m[k]?'part':k===t?'now':''}">${metDay(m,k)?'✓':N(i+1)}</span>`}).join('')}</div></div>
+ <div class="card span"><h2>${L('الأوسمة','Medals')}</h2><div class="medals">${MEDALS.map(x=>`<div>${coin(x[0],best>=x[0])}<b>${L(x[1],x[2])}</b><small>${best>=x[0]?L('حصلت عليه','Earned'):N(x[0])+L(' يومًا متتالية',' days in a row')}</small></div>`).join('')}</div></div></div>`}
+let monthOffR=0,sper='all';
+A.mon=n=>{monthOffR+=+n;render()};
+A.sper=v=>{sper=v;render()};
+function statsPage(){const t=today(),from=sper==='all'?'':sper==='year'?t.slice(0,4)+'-01-01':sper==='month'?t.slice(0,7)+'-01':add(t,-6);
+ const s=sessions('read',from||undefined),all=books(),fin=all.filter(b=>b.status==='done'&&(!from||(b.done||'')>=from)),m={},pg={};s.forEach(x=>{m[x.d]=(m[x.d]||0)+x.min;pg[x.d]=(pg[x.d]||0)+(x.pages||0)});
+ const days=Object.keys(m),pages=sum(s,'pages'),mins=sum(s),bestP=Object.entries(pg).sort((a,b)=>b[1]-a[1])[0],bestD=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];
+ const wd=Array(7).fill(0);s.forEach(x=>wd[dt(x.d).getDay()]+=x.min);const topWd=wd.indexOf(Math.max(...wd));
+ const hr=Array(24).fill(0);s.filter(x=>x.start).forEach(x=>hr[+x.start.slice(0,2)]+=x.min);const gold=hr.indexOf(Math.max(...hr)),htot=hr.reduce((a,b)=>a+b,0);
+ const per=[[L('الفجر','Dawn'),4,7],[L('الصباح','Morning'),7,12],[L('الظهيرة','Noon'),12,16],[L('المساء','Evening'),16,20],[L('الليل','Night'),20,28]].map(([n,a,b])=>[n,hr.reduce((x,v,h)=>x+((h>=a&&h<b)||(h+24>=a&&h+24<b)?v:0),0)]);
+ const hname=h=>N(h%12||12)+(h<12?L(' صباحًا',' am'):L(' مساءً',' pm'));
+ const rated=all.filter(b=>+b.rating>0),avg=rated.length?rated.reduce((a,b)=>a+ +b.rating,0)/rated.length:0,byR=[...rated].sort((a,b)=>b.rating-a.rating);
+ const sized=fin.filter(b=>b.pages).sort((a,b)=>b.pages-a.pages),bt={};s.forEach(x=>bt[x.ref]=(bt[x.ref]||0)+x.min);const times=fin.filter(b=>bt[b.id]).sort((a,b)=>bt[b.id]-bt[a.id]);
+ const row=(l,b,v)=>b?`<p class="mut">${l}</p><div class="item row">${thumb(b)}<span class="grow"><b>${esc(b.title)}</b><br><span class="mut">${esc(b.author)}</span></span><b>${v}</b></div>`:'';
+ const ps=s.filter(x=>x.pages>0),spd=ps.length?sum(ps)/sum(ps,'pages'):0,years={};sessions('read').forEach(x=>years[x.d.slice(0,4)]=(years[x.d.slice(0,4)]||0)+(x.pages||0));
+ const card=(h,body)=>`<div class="card"><h2>${h}</h2>${body}</div>`;
+ return `<div class="grid">${subHead(L('إحصائيات القراءة','Reading statistics'))}<div class="row span chips">${[['all',L('الكل','All')],['year',L('سنوي','Year')],['month',L('شهري','Month')],['week',L('أسبوعي','Week')]].map(([v,n])=>btn('sper',n,v,sper===v?'pri':'')).join('')}</div>
+ ${card(L('الكتب','Books'),`<p class="big">${N(fin.length)} ${L('كتابًا أتممته','finished')}</p>`+row(L('أطول كتاب','Longest'),sized[0],sized[0]&&N(sized[0].pages)+L(' صفحة',' p'))+row(L('أقصر كتاب','Shortest'),sized.length>1&&sized[sized.length-1],sized.length>1&&N(sized[sized.length-1].pages)+L(' صفحة',' p'))+row(L('أطول وقت','Longest time'),times[0],times[0]&&dur(bt[times[0].id]))+row(L('أقصر وقت','Shortest time'),times.length>1&&times[times.length-1],times.length>1&&dur(bt[times[times.length-1].id])))}
+ ${card(L('الصفحات','Pages'),`<p class="big">${N(pages)} ${L('صفحة','pages')}</p><p class="mut">✨ ${L('متوسط يوم القراءة ','Average reading day ')}${N(days.length?pages/days.length:0)} ${L('صفحة','pages')}${bestP&&bestP[1]?`<br>✨ ${L('أغزر أيامك ','Best day ')}${F(bestP[0],{day:'numeric',month:'long'})}: ${N(bestP[1])}`:''}</p>${bars(Object.entries(years).sort())}`)}
+ ${card(L('التقييمات','Ratings'),rated.length?`<p class="big">★ ${N(avg,1)}</p><p class="mut">${N(rated.length)} ${L('كتب مقيّمة','rated books')}</p>${bars([5,4.5,4,3.5,3,2,1].map(r=>['★ '+N(r,1),rated.filter(b=>+b.rating===r||(r===3&&+b.rating===2.5)||(r===2&&+b.rating===1.5)).length]))}${row(L('الأعلى تقييمًا','Highest'),byR[0],byR[0]&&'★ '+N(byR[0].rating,1))}${row(L('الأقل تقييمًا','Lowest'),byR.length>1&&byR[byR.length-1],byR.length>1&&'★ '+N(byR[byR.length-1].rating,1))}`:`<p class="mut">${L('قيّم كتابًا لتظهر هنا.','Rate a book to see this.')}</p>`)}
+ ${card(L('أيام القراءة','Reading days'),`<p class="big">${N(days.length)} ${L('يومًا','days')}</p><p class="mut">🔥 ${L('أفضل مداومة: ','Best streak: ')}${N(rbest())}</p>`)}
+ ${card(L('وقت القراءة','Reading time'),`<p class="big">${dur(mins)}</p><div class="kvs">${kv(L('أيام','Days'),N(mins/1440,1))}${kv(L('أسابيع','Weeks'),N(mins/10080,2))}${kv(L('الجلسات','Sessions'),N(s.length))}${kv(L('متوسط الجلسة','Avg session'),dur(s.length?mins/s.length:0))}${kv(L('أكثر يوم تقرأ فيه','Top weekday'),mins?F(add('2023-01-01',topWd),{weekday:'long'}):'—')}</div>${bestD?`<p class="mut">✨ ${L('ذروة نشاطك ','Peak ')}${F(bestD[0],{day:'numeric',month:'long'})}: ${dur(bestD[1])}</p>`:''}`)}
+ ${card(L('الساعة الذهبية','Golden hour'),htot?`<p class="big">${gold>=5&&gold<18?'☀️':'🌙'} ${hname(gold)}</p>${vbars(hr,hr.map((_,h)=>h%6?'':N(h)),gold)}<div class="kvs">${per.map(([n,v])=>kv(n,N(v/htot*100)+'٪')).join('')}</div>`:`<p class="mut">${L('ابدأ جلسات بالمؤقت لتعرف أفضل وقت لك.','Use the timer to find your best hour.')}</p>`)}
+ ${card(L('سرعة القراءة','Reading speed'),spd?`<p class="big"><span dir="ltr">${Math.floor(spd)}:${String(Math.round(spd%1*60)%60).padStart(2,'0')}</span> ${L('دقيقة لكل صفحة','min/page')}</p><p class="mut">✨ ${L('تقرأ قرابة ','About ')}${N(60/spd)} ${L('صفحة في الساعة','pages an hour')}<br>${spd>1.05?L('قارئ متأنٍّ ومتمعّن.','A careful reader.'):spd>0.83?L('سرعتك متوسطة.','An average pace.'):L('قارئ سريع.','A fast reader.')}</p><div class="gauge" dir="ltr"><i style="left:${Math.max(0,Math.min(100,(2-spd)/1.6*100))}%"></i></div><div class="row mut" dir="ltr"><span class="grow">${L('متأنٍّ','Careful')}</span><span>${L('سريع','Fast')}</span></div>`:`<p class="mut">${L('سجّل صفحات مع جلساتك لحساب السرعة.','Log pages to measure speed.')}</p>`)}</div>`}
+let qtab='mine';
+A.qtab=v=>{qtab=v;render()};
+function quotesPage(){const q=allQuotes().filter(x=>qtab==='mine'||x.fav);
+ return `<div class="grid">${subHead(L('الاقتباسات','Quotes'))}<div class="row span chips">${btn('qtab',L('اقتباساتي','My quotes'),'mine',qtab==='mine'?'pri':'')}${btn('qtab',L('المفضلة','Favorites'),'fav',qtab==='fav'?'pri':'')}</div><div class="span list">${q.map(quoteCard).join('')||empty(L('لا توجد اقتباسات بعد. أضفها من خيارات أي كتاب (⋯).','No quotes yet. Add them from a book’s ⋯ menu.'))}</div></div>`}
+function challengesPage(){const m=today().slice(0,7),ch=C().challenge,mine=ch&&ch.m===m?ch.n:0,done=monthDone(),end=new Date(+m.slice(0,4),+m.slice(5),0).getDate()-dt(today()).getDate();
+ return `<div class="grid">${subHead(L('تحديات ','Challenges · ')+F(today(),{month:'long'}))}<div class="span tiles">${CH().map(([n,t])=>`<div class="card"><span class="big">📚</span><b>${t}</b><span class="mut">${N(end)} ${L('يومًا متبقية','days left')}</span>${mine===n?`<div class="bar"><i style="width:${Math.min(100,done/n*100)}%"></i></div><span>${done>=n?L('أنجزته 🎉','Done 🎉'):N(done)+'/'+N(n)}</span>${btn('join',L('انسحاب','Leave'),0)}`:btn('join',L('انضم الآن','Join'),n,'pri')}</div>`).join('')}</div></div>`}
+A.join=n=>{C().challenge=+n?{m:today().slice(0,7),n:+n}:null;save('core');render()};
+
+function reader(){const all=books(),sub=tab.reader;
+ if(sub==='streak')return streakPage();if(sub==='rstats')return statsPage();if(sub==='quotes')return quotesPage();if(sub==='challenges')return challengesPage();
+ const shelf=all.filter(b=>b.status!=='wish'),wish=all.filter(b=>b.status==='wish');
  const cases=Array.from({length:Math.floor(shelf.length/28)+1},(_,i)=>`<div class="case">${[0,1,2,3].map(r=>`<div class="shelf">${shelf.slice(i*28+r*7,i*28+r*7+7).map(bookBtn).join('')}</div>`).join('')}</div>`).join('');
- const bd=byDay('read'),y=String(new Date().getFullYear()),fin=all.filter(b=>(b.done||'').startsWith(y)).length;
- return `<div class="grid">${T&&T.type==='read'?timerCard():''}<div class="card span"><div class="row"><h2 class="grow">${L('مكتبتي','My library')}</h2>${btn('book',ic('plus')+L('إضافة كتاب','Add book'),'','pri')}</div><div class="shelves">${cases}</div>${shelf.length?'':`<p class="mut">${L('الرفوف فارغة. أضف أول كتاب وصوّر غلافه.','Shelves are empty. Add your first book.')}</p>`}</div>
- <div class="card"><h2>${L('أقرأ الآن','Reading now')}</h2><div class="list">${now.map(b=>{const p=b.pages?Math.min(100,b.page/b.pages*100):0;return `<div class="item"><div class="row"><span class="grow"><b>${esc(b.title)}</b><br><span class="mut">${N(b.page)}/${N(b.pages)} ${L('صفحة','pages')}</span></span>${btn('cont',L('أكمل','Continue'),b.id,'pri')}</div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')||empty(L('لا يوجد كتاب قيد القراءة.','Nothing in progress.'))}</div></div>
- <div class="card"><h2>${L('التحديات','Challenges')}</h2><p>${L('اليوم: ','Today: ')}${dur(bd[today()]||0)} / ${dur(c.readGoal)}</p><div class="bar"><i style="width:${Math.min(100,(bd[today()]||0)/c.readGoal*100)}%"></i></div><p>${L('مداومة القراءة: ','Reading streak: ')}${N(streak(k=>bd[k]>=c.readGoal))}</p><p>${L('تحدي السنة: ','Yearly: ')}${N(fin)} / ${N(c.yearGoal)}</p><div class="bar"><i style="width:${Math.min(100,fin/c.yearGoal*100)}%"></i></div><p>${btn('goals',L('تعديل الأهداف','Edit goals'))} ${btn('go',L('تقارير القراءة','Reading reports'),'stats')}</p></div>
+ return `<div class="grid">${T&&T.type==='read'?timerCard():''}${goalCard()}${monthBanner()}${nowCards(all)}${nextRow(all)}
+ <div class="card span"><div class="row"><h2 class="grow">${L('مكتبتي','My library')}</h2>${btn('book',ic('plus')+L('إضافة كتاب','Add book'),'','pri')}</div><div class="shelves">${cases}</div>${shelf.length?'':`<p class="mut">${L('الرفوف فارغة. أضف أول كتاب وصوّر غلافه.','Shelves are empty. Add your first book.')}</p>`}</div>
+ ${tiles(all)}${lastSessions()}
  <div class="card span"><h2>${L('قائمة الشراء','Wishlist')}</h2><div class="list">${wish.map(b=>`<div class="item row"><span class="grow">${esc(b.title)} <span class="mut">${esc(b.author)}</span></span>${btn('book',L('فتح','Open'),b.id)}</div>`).join('')||`<p class="mut">${L('أضف كتابًا بحالة «أريد شراءه».','Add a book with status Wishlist.')}</p>`}</div></div></div>`}
-A.goals=()=>sheet(L('أهداف القراءة','Reading goals'),inp('rg',L('دقائق يوميًا','Minutes per day'),C().readGoal,'number')+inp('yg',L('كتب في السنة','Books per year'),C().yearGoal,'number'),()=>{const a=num('rg',1,1440),b=num('yg',1,1000);if(!a||!b)return fail(L('اكتب أرقامًا أكبر من صفر.','Enter numbers above zero.'));C().readGoal=a;C().yearGoal=b;save('core');return true});
+/* Android home-screen widgets and shortcuts */
+function syncWidgets(){if(!window.HMAndroid||!window.HMAndroid.widgets||(SB&&!sess))return;const c=C(),t=today(),b=books().find(x=>x.status==='reading');
+ try{window.HMAndroid.widgets(JSON.stringify({day:t,times:c.times,prayed:(yd(t).prayers[t]||[]).map(Boolean),book:b?b.title:'',page:b?b.page||0:0,pages:b?b.pages||0:0,streak:rstreak(),read:rdays()[t]||0,goal:goalMin(),study:byDay('study')[t]||0,tasks:c.homework.filter(x=>!x.del&&!x.done).length,wird:yd(t).wird[t]||0}))}catch(e){}}
+function goHash(){const m=/^#go=(reader|muslim|study|diary|session|quote)$/.exec(location.hash);if(!m||(SB&&!sess))return;history.replaceState(null,'',location.pathname);const g=m[1],b=books().find(x=>x.status==='reading');close();
+ if(g==='diary')return A.diary();view=g==='session'||g==='quote'?'reader':g;diaryOpen=false;if(view==='reader')tab.reader='';render();if(b&&g==='session')A.cont(b.id);if(b&&g==='quote')A.quoteAdd(b.id);if(!b&&(g==='session'||g==='quote'))A.book('')}
+window.addEventListener('hashchange',goHash);
 /* ---------- personal ---------- */
 const secOf=t=>t.sec||'personal';
 function colorPages(sec){const list=C().trackers.filter(t=>secOf(t)===sec);
@@ -603,7 +776,7 @@ function render(){const c=C(),app=$('#app');if(day0!==today()){if(cur===day0)cur
  const hb=(v,i)=>`<button class="hb ${view===v?'pri':''}" data-act="go" data-a="${v}" aria-label="${TITLES()[v]}">${ic(i)}</button>`;
  const HS='.hw,.tabs,.shelves,.bars',pos=shown===view+JSON.stringify(tab)?[...app.querySelectorAll(HS)].map(e=>e.scrollLeft):null;
  app.innerHTML=`<div class="wrap"><header dir="rtl">${LOGO()}<h1 ${view==='settings'?'data-act="secret"':''}>${title}<div class="mut">${F(today(),{weekday:'short',day:'numeric',month:'long'})}</div></h1><button class="av" data-act="profile" aria-label="${L('الملف الشخصي','Profile')}">${safeImg(c.photo)?`<img src="${c.photo}" alt="">`:ic('user')}</button>${hb('ach','cup')}${hb('progress','cal')}${hb('stats','chart')}${hb('settings','gear')}</header>
- ${syncErr?`<div class="note row"><span class="grow">${L('تعذّرت المزامنة. بياناتك محفوظة على هذا الجهاز.','Sync failed. Your data is kept on this device.')}</span>${btn('retry',L('أعد المحاولة','Retry'))}</div>`:''}<main>${views[view]()}</main></div>`;drawNav();paintHeart();shown=view+JSON.stringify(tab);
+ ${syncErr?`<div class="note row"><span class="grow">${L('تعذّرت المزامنة. بياناتك محفوظة على هذا الجهاز.','Sync failed. Your data is kept on this device.')}</span>${btn('retry',L('أعد المحاولة','Retry'))}</div>`:''}<main>${views[view]()}</main></div>`;drawNav();paintHeart();syncWidgets();shown=view+JSON.stringify(tab);
  app.querySelectorAll(HS).forEach((e,i)=>{if(pos&&pos[i]!==undefined)e.scrollLeft=pos[i];else if(e.classList.contains('bars'))e.scrollLeft=e.scrollWidth;else{const on=e.querySelector('button.on');if(on)e.scrollLeft+=on.getBoundingClientRect().left-e.getBoundingClientRect().left-(e.clientWidth-on.offsetWidth)/2}})}
 A.retry=retry;
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&A[el.dataset.act])A[el.dataset.act](el.dataset.a||'',el)});
@@ -635,7 +808,7 @@ function migrate(){const c=C();if(c.v2)return;const cv=x=>CAL[String(x).toLowerC
  const gate=SB&&!sess;
  if(!gate&&(!col||loaded))migrate();
  const t=today();if(!gate&&!C().logins[t]&&(!col||loaded)){C().logins[t]=1;save('core')}
- render()})();
+ render();goHash()})();
 </script>
 <script>if(window.HM_CONFIG&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body></html>

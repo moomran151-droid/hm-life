@@ -1,0 +1,9 @@
+<resources>
+  <string name="w_prayer">مواقيت الصلاة</string>
+  <string name="w_read">القراءة والمكتبة</string>
+  <string name="w_today">يومي</string>
+  <string name="s_session">جلسة قراءة</string>
+  <string name="s_quote">أضف اقتباس</string>
+  <string name="s_muslim">صلاتي ووردي</string>
+  <string name="s_diary">اليوميات</string>
+</resources>

@@ -73,7 +73,7 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        if (state == null || web.restoreState(state) == null) web.loadUrl(HOME);
+        if (state == null || web.restoreState(state) == null) web.loadUrl(HOME + hash(getIntent()));
     }
 
     @Override
@@ -83,6 +83,18 @@ public class MainActivity extends Activity {
             cameraRequest.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
         } else cameraRequest.deny();
         cameraRequest = null;
+    }
+
+    private static String hash(Intent i) {
+        String go = i == null ? null : i.getStringExtra("go");
+        return go != null && go.matches("[a-z]+") ? "#go=" + go : "";
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        String h = hash(intent);
+        if (!h.isEmpty()) web.evaluateJavascript("location.hash='" + h.substring(1) + "'", null);
     }
 
     @Override
@@ -99,6 +111,9 @@ public class MainActivity extends Activity {
     public void onBackPressed() { if (web.canGoBack()) web.goBack(); else super.onBackPressed(); }
 
     private class Bridge {
+        @JavascriptInterface
+        public void widgets(String json) { Widgets.save(getApplicationContext(), json); }
+
         @JavascriptInterface
         public boolean save(String name, String data) {
             String safe = name.replaceAll("[^A-Za-z0-9._-]", "_");
