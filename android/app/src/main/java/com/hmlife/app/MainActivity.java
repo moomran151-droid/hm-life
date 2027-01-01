@@ -21,6 +21,7 @@ public class MainActivity extends Activity {
     private static final String HOME = "https://" + HOST + "/hm-life/";
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
+    private PermissionRequest cameraRequest;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -51,6 +52,17 @@ public class MainActivity extends Activity {
         });
         web.setWebChromeClient(new WebChromeClient() {
             @Override
+            public void onPermissionRequest(PermissionRequest r) {
+                // Camera only, and only for our own site.
+                if (!HOST.equals(r.getOrigin().getHost()) || !java.util.Arrays.asList(r.getResources()).contains(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) { r.deny(); return; }
+                if (checkSelfPermission(android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    r.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+                } else {
+                    cameraRequest = r;
+                    requestPermissions(new String[]{android.Manifest.permission.CAMERA}, 2);
+                }
+            }
+            @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
                 fileCallback = cb;
@@ -62,6 +74,15 @@ public class MainActivity extends Activity {
             }
         });
         if (state == null || web.restoreState(state) == null) web.loadUrl(HOME);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        if (code != 2 || cameraRequest == null) return;
+        if (results.length > 0 && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            cameraRequest.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+        } else cameraRequest.deny();
+        cameraRequest = null;
     }
 
     @Override
