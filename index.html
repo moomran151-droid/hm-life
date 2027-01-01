@@ -59,13 +59,20 @@ header h1{flex:1;min-width:0}
 .heart button.on{background:var(--bad);border-color:var(--bad);color:#240308}
 .shelves{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
 .case{flex:0 0 min(100%,360px);scroll-snap-align:center;padding:14px 12px 6px;border-radius:14px;border:10px solid #6e4a30;background:radial-gradient(120% 60% at 50% 0,rgba(255,226,170,.55),transparent 70%),repeating-linear-gradient(90deg,rgba(60,35,18,.13) 0 2px,transparent 2px 9px,rgba(255,235,200,.08) 9px 11px,transparent 11px 23px),#a8774f;box-shadow:inset 0 0 26px rgba(45,24,10,.55),0 8px 18px rgba(60,35,18,.3);direction:rtl}
-.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:118px;margin:0 -4px 16px;padding:0 10px;position:relative}
+.shelf{display:flex;gap:3px;align-items:flex-end;height:128px;margin:0 -4px 16px;padding:0 10px;position:relative}
 .shelf::after{content:"";position:absolute;inset-inline:-8px;bottom:-14px;height:14px;background:linear-gradient(#d6a777 0 4px,#8a5c3a 4px,#5f3d26);border-radius:2px;box-shadow:0 9px 10px rgba(45,24,10,.45)}
-.book{position:relative;z-index:1;height:104px;padding:4px 3px;border:0;border-radius:2px 4px 4px 2px;font-size:10px;line-height:1.35;overflow:hidden;min-width:0;background-size:cover;background-position:center;box-shadow:inset 5px 0 6px -3px rgba(0,0,0,.45),inset 7px 0 1px -5px rgba(255,255,255,.5),-4px 0 0 #e8dcc6,-5px 3px 9px rgba(35,18,8,.6);transition:transform .2s}
+.book{position:relative;z-index:1;flex:0 0 auto;height:118px;padding:6px 0;border:0;border-radius:3px 3px 1px 1px;overflow:hidden;background-size:100% 100%;box-shadow:inset 4px 0 6px -2px rgba(0,0,0,.45),inset -4px 0 6px -2px rgba(0,0,0,.35),inset 7px 0 2px -4px rgba(255,255,255,.35),0 2px 7px rgba(35,18,8,.6);transition:transform .2s;display:flex;align-items:center;justify-content:center}
+.book span{writing-mode:vertical-rl;font-size:11px;line-height:1.2;max-height:100%;overflow:hidden;white-space:nowrap}
 .book:hover,.book:focus-visible{transform:translateY(-7px)}
 #b3,#cam{border:0;padding:16px;width:100%;max-width:100%;height:100%;max-height:100%;margin:0;background:radial-gradient(circle at 50% 35%,#5b3d2b,#1d120c 75%);color:#fdf8f0}
-#b3[open],#cam[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-#b3 .stage{perspective:1100px;width:100%;height:min(380px,58vh);display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+#b3[open],#cam[open]{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;overflow-y:auto}
+#b3>*,#cam>*{flex-shrink:0}
+#b3 .info{width:100%;max-width:420px;background:#f7f0e5;color:#4b2f25;border-radius:18px;padding:14px 16px;overflow-wrap:anywhere}
+#b3 .info h3{margin:0 0 6px;font-size:19px}#b3 .info p{margin:6px 0;white-space:pre-line}#b3 .info small{color:#7b634f}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.faces button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:12px;padding:6px;min-width:0}
+.faces img{height:74px;max-width:100%;object-fit:contain}.faces i{font-style:normal;font-size:26px;height:74px;display:flex;align-items:center}
+#b3 .stage{perspective:1100px;width:100%;height:340px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
 #b3 .fly{transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
 #b3 .cube{position:relative;width:200px;height:300px;transform-style:preserve-3d}
 #b3 .cube>div{position:absolute;left:50%;top:50%;backface-visibility:hidden;overflow:hidden;background-size:cover;background-position:center}
@@ -73,9 +80,8 @@ header h1{flex:1;min-width:0}
 #b3 .pages{background:repeating-linear-gradient(90deg,#f6ecd8 0 2px,#d9c8a8 2px 3px)}
 #b3 .row,#cam .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #b3 button,#cam button{background:#f7f0e5;color:#4b2f25;border:0;border-radius:99px;padding:9px 16px;cursor:pointer}
-#cam .view{position:relative;height:min(62vh,480px);aspect-ratio:2/3;max-width:100%;border-radius:12px;overflow:hidden;background:#000}
+#cam .view{position:relative;max-width:100%;border-radius:12px;overflow:hidden;background:#000}
 #cam video{width:100%;height:100%;object-fit:cover}
-.shot{display:block;width:84px;height:126px;object-fit:cover;border-radius:4px;margin:0 auto 8px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
 @media(prefers-reduced-motion:reduce){#b3 .fly,.book{transition:none}}
 dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:18px;width:min(520px,calc(100vw - 24px));max-height:86vh;padding:18px}
 dialog::backdrop{background:#3d2b1f88}
@@ -427,50 +433,62 @@ A.surah=i=>{C().surahs[i]=!C().surahs[i];save('core');render()};
 A.khatma=()=>{C().rewards.push(today());C().surahs={};save('core');toast(L('مبارك الختمة','Khatma saved'));render()};
 A.times=()=>{const c=C();sheet(L('مواقيت الصلاة','Prayer times'),`<p class="mut">${L('اكتب مواقيت مدينتك. التذكير يظهر والتطبيق مفتوح فقط.','Enter your city’s times. Reminders show only while the app is open.')}</p>`+PR().map((n,i)=>inp('t'+i,n,c.times[i],'time')).join('')+`<label class="row"><input type="checkbox" id="rm" ${c.remind?'checked':''}>${L('تفعيل التذكير','Enable reminder')}</label>`,()=>{c.times=c.times.map((x,i)=>V('t'+i)||x);c.remind=$('#rm').checked;save('core');return true})};
 /* ---------- reader ---------- */
-A.book=id=>{shot='';const b=books().find(x=>x.id===id)||{title:'',author:'',pages:'',page:0,status:'reading',rating:0};
- sheet(id?b.title:L('كتاب جديد','New book'),inp('bt',L('العنوان','Title'),b.title)+inp('ba',L('المؤلف','Author'),b.author)+`<img id="bshot" class="shot" alt="" ${safeImg(b.cover)?`src="${b.cover}"`:'hidden'}><div class="row" style="justify-content:center">${btn('shoot',L('📷 صوّر الغلاف','📷 Take cover photo'),'','pri')}</div><label>${L('أو من المعرض','Or from the gallery')}<input id="bf" type="file" accept="image/*"></label>`+inp('bp',L('عدد الصفحات','Pages'),b.pages,'number')+inp('bc',L('الصفحة الحالية','Current page'),b.page,'number')+sel('bs',L('الحالة','Status'),[['reading',L('أقرؤه الآن','Reading')],['next',L('في المكتبة','On shelf')],['done',L('أنهيته','Finished')],['wish',L('أريد شراءه','Wishlist')]],b.status)+
+A.book=id=>{shot={};const b=books().find(x=>x.id===id)||{title:'',author:'',pages:'',page:0,status:'reading',rating:0};
+ bookNow=b;sheet(id?b.title:L('كتاب جديد','New book'),inp('bt',L('العنوان','Title'),b.title)+inp('ba',L('المؤلف','Author'),b.author)+`<p class="mut">${L('صوّر الكتاب من كل جهة (اختياري)','Photograph each side (optional)')}</p><div class="faces" id="bfaces">${faceBtns(b)}</div>`+inp('bp',L('عدد الصفحات','Pages'),b.pages,'number')+inp('bc',L('الصفحة الحالية','Current page'),b.page,'number')+sel('bs',L('الحالة','Status'),[['reading',L('أقرؤه الآن','Reading')],['next',L('في المكتبة','On shelf')],['done',L('أنهيته','Finished')],['wish',L('أريد شراءه','Wishlist')]],b.status)+
  `<h2>${L('بعد القراءة','Reflection')}</h2>`+sel('br',L('التقييم من ٥','Rating'),[0,1,2,3,4,5].map(n=>[n,n?N(n)+' / '+N(5):L('بلا تقييم','None')]),b.rating)+inp('bm',L('مزاجي أثناء القراءة','My mood'),b.mood)+inp('bw',L('كلمتي المفضلة','Favorite word'),b.word)+inp('bn',L('جملتي المفضلة','Favorite sentence'),b.line)+inp('bg',L('صفحتي المفضلة','Favorite page'),b.fav,'number')+`<label>${L('مراجعتي','My review')}<textarea id="bv">${esc(b.review)}</textarea></label><label>${L('اقتباسات وملاحظات (كل واحد في سطر)','Quotes and notes, one per line')}<textarea id="bq" rows="4">${esc(b.quotes)}</textarea></label>`+(id?btn('delBook',L('حذف الكتاب','Delete book'),id,'danger'):''),
- async()=>{const title=V('bt');if(!title)return fail(L('اكتب عنوان الكتاب.','Enter a title.'));let cover=shot||b.cover||'';const f=$('#bf').files[0];if(f){try{cover=await shrink(f,420)}catch(e){return fail(L('تعذّرت قراءة الصورة. جرّب JPG أو PNG.','Could not read the image. Try JPG or PNG.'))}}
- const nid=id||uid(),st=V('bs'),o={...b,id:nid,title,author:V('ba'),cover,pages:num('bp')||0,page:num('bc')||0,status:st,done:st==='done'?b.done||today():'',rating:+V('br'),mood:V('bm'),word:V('bw'),line:V('bn'),fav:V('bg'),review:V('bv'),quotes:V('bq')};doc('book-'+nid,o);D['book-'+nid].v=o;save('book-'+nid);return true})};
+ async()=>{const title=V('bt');if(!title)return fail(L('اكتب عنوان الكتاب.','Enter a title.'));const nid=id||uid(),st=V('bs'),o={...b,...shot,id:nid,title,author:V('ba'),pages:num('bp')||0,page:num('bc')||0,status:st,done:st==='done'?b.done||today():'',rating:+V('br'),mood:V('bm'),word:V('bw'),line:V('bn'),fav:V('bg'),review:V('bv'),quotes:V('bq')};doc('book-'+nid,o);D['book-'+nid].v=o;save('book-'+nid);return true})};
 A.delBook=id=>confirmDo(L('حذف الكتاب؟','Delete book?'),()=>{D['book-'+id].v.del=true;save('book-'+id)});
 A.cont=id=>sheet(L('أكمل القراءة','Continue reading'),`<div class="list">${btn('start',L('جلسة حرة','Free session'),'read|'+id+'|free','pri')}${btn('start',L('جلسة بمؤقت ','Timed session ')+dur(C().pomo),'read|'+id+'|timed')}${btn('log',L('إدخال يدوي','Manual entry'),'read|'+id)}</div>`);
-const bookBtn=b=>`<button class="book" data-act="pull" data-a="${b.id}" aria-label="${esc(b.title)}" style="${safeImg(b.cover)?`background-image:url(${b.cover})`:'background-color:'+bookColor(b.id)+';color:#fdf3e1'}">${safeImg(b.cover)?'':esc(b.title)}</button>`;
+const thick=pages=>Math.max(28,Math.min(64,(+pages||200)/8));
+const bookBtn=b=>{const img=safeImg(b.spine);return `<button class="book" data-act="pull" data-a="${b.id}" aria-label="${esc(b.title)}" style="width:${Math.round(thick(b.pages)*.7+10)}px;${img?`background-image:url(${b.spine})`:'background-color:'+bookColor(b.id)+';color:#fdf3e1'}">${img?'':`<span>${esc(b.title)}</span>`}</button>`};
 const bookColor=id=>['#7a3b2e','#2f4a42','#33405c','#8a5a2b','#5c3552','#4b2f25'][[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0)%6];
 const overlay=(id,html)=>{let d=$('#'+id);if(d)d.remove();d=document.createElement('dialog');d.id=id;d.dir=C().lang==='en'?'ltr':'rtl';d.innerHTML=html;document.body.append(d);d.showModal();return d};
 A.pull=(id,el)=>{const b=books().find(x=>x.id===id);if(!b)return;
- const W=200,H=300,T2=Math.max(26,Math.min(64,(+b.pages||200)/8)),col=bookColor(b.id),img=safeImg(b.cover);
+ const W=200,H=300,T2=thick(b.pages),col=bookColor(b.id),img=safeImg(b.cover);
+ const pic=(k,fallback)=>safeImg(b[k])?`background:url(${b[k]}) center/100% 100%`:fallback;
+ const st={reading:L('أقرؤه الآن','Reading'),next:L('في المكتبة','On shelf'),done:L('أنهيته','Finished'),wish:L('أريد شراءه','Wishlist')}[b.status]||'';
+ const line=(t,v)=>v?`<p><small>${t}</small><br>${esc(v)}</p>`:'';
  const face=(w,h,t,cls,style,body='')=>`<div class="${cls}" style="width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;transform:${t};${style}">${body}</div>`;
  const d=overlay('b3',`<div class="stage"><div class="fly"><div class="cube">${
-  face(W,H,`translateZ(${T2/2}px)`,'face',img?`background-image:url(${b.cover})`:`background-color:${col}`,img?'':`<b style="font-size:24px">${esc(b.title)}</b><span>${esc(b.author)}</span>`)+
-  face(W,H,`rotateY(180deg) translateZ(${T2/2}px)`,'face',`background-color:${col}`,`<b>${esc(b.title)}</b><small>${esc(String(b.line||b.review||b.author||'').slice(0,220))}</small>`)+
-  face(T2,H,`rotateY(90deg) translateZ(${W/2}px)`,'face',`background-color:${col};padding:6px 2px`,`<b style="writing-mode:vertical-rl;font-size:14px;max-height:100%;overflow:hidden">${esc(b.title)}</b>`)+
-  face(T2,H,`rotateY(-90deg) translateZ(${W/2}px)`,'pages','')+
-  face(W,T2,`rotateX(90deg) translateZ(${H/2}px)`,'pages','')+
-  face(W,T2,`rotateX(-90deg) translateZ(${H/2}px)`,'pages','')}</div></div></div>
- <div><b>${esc(b.title)}</b> <small>${L('اسحب لتدوير الكتاب','Drag to rotate')}</small></div>
+  face(W,H,`translateZ(${T2/2}px)`,'face',img?`background-image:url(${b.cover});background-size:100% 100%`:`background-color:${col}`,img?'':`<b style="font-size:24px">${esc(b.title)}</b><span>${esc(b.author)}</span>`)+
+  face(W,H,`rotateY(180deg) translateZ(${T2/2}px)`,'face',pic('back',`background-color:${col}`),safeImg(b.back)?'':`<b>${esc(b.title)}</b>`)+
+  face(T2,H,`rotateY(90deg) translateZ(${W/2}px)`,'face',pic('spine',`background-color:${col}`)+';padding:0',safeImg(b.spine)?'':`<b style="writing-mode:vertical-rl;font-size:14px;max-height:100%;overflow:hidden">${esc(b.title)}</b>`)+
+  face(T2,H,`rotateY(-90deg) translateZ(${W/2}px)`,'pages',pic('edge',''))+
+  face(W,T2,`rotateX(90deg) translateZ(${H/2}px)`,'pages',pic('top',''))+
+  face(W,T2,`rotateX(-90deg) translateZ(${H/2}px)`,'pages',pic('bottom',''))}</div></div></div>
+ <small>${L('اسحب لتدوير الكتاب','Drag to rotate')}</small>
  <div class="row">${[['front',L('الغلاف','Front'),0,0],['spine',L('الكعب','Spine'),0,-90],['back',L('الظهر','Back'),0,180],['top',L('من فوق','Top'),-70,-20]].map(v=>`<button type="button" data-v="${v[2]},${v[3]}">${v[1]}</button>`).join('')}</div>
- <div class="row"><button type="button" class="more">${L('التفاصيل والقراءة','Details')}</button><button type="button" class="x">${L('رجّعه للرف','Put back')}</button></div>`);
+ <div class="row"><button type="button" class="more">${L('التفاصيل والقراءة','Details')}</button><button type="button" class="x">${L('رجّعه للرف','Put back')}</button></div>
+ <div class="info"><h3>${esc(b.title)}</h3>${b.author?`<small>${esc(b.author)}</small>`:''}<p>${st}${b.pages?` · ${N(b.page||0)}/${N(b.pages)} ${L('صفحة','pages')}`:''}${+b.rating?` · ${'★'.repeat(+b.rating)}`:''}</p>${b.pages?`<div class="bar"><i style="width:${Math.min(100,(b.page||0)/b.pages*100)}%"></i></div>`:''}${line(L('مراجعتي','My review'),b.review)+line(L('اقتباسات وملاحظات','Quotes and notes'),b.quotes)+line(L('جملتي المفضلة','Favorite sentence'),b.line)+line(L('كلمتي المفضلة','Favorite word'),b.word)+line(L('صفحتي المفضلة','Favorite page'),b.fav)+line(L('مزاجي أثناء القراءة','My mood'),b.mood)}${b.review||b.quotes||b.line?'':`<p><small>${L('اكتب مراجعتك واقتباساتك من «التفاصيل والقراءة» وهتظهر هنا.','Add a review and quotes from Details to see them here.')}</small></p>`}</div>`);
  const fly=d.querySelector('.fly'),cube=d.querySelector('.cube'),stage=d.querySelector('.stage');
- let rx=-8,ry=-28,px=null,py=0;const turn=()=>cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
- const from=()=>{const a=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return `translate(${a.left+a.width/2-s.left-s.width/2}px,${a.top+a.height/2-s.top-s.height/2}px) scale(${a.height/H}) rotateY(70deg)`};
+ let rx=-8,ry=-90,px=null,py=0;const turn=()=>cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+ const from=()=>{const a=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return `translate(${a.left+a.width/2-s.left-s.width/2}px,${a.top+a.height/2-s.top-s.height/2}px) scale(${a.height/H})`};
  turn();fly.style.transition='none';fly.style.transform=from();fly.offsetWidth;fly.style.transition='';fly.style.transform='none';
- const back=()=>{rx=0;ry=0;cube.style.transition='transform .4s';turn();fly.style.transform=from();setTimeout(()=>d.remove(),600)};
+ setTimeout(()=>{if(px===null&&ry===-90){ry=-28;cube.style.transition='transform .7s';turn()}},650);
+ const back=()=>{rx=0;ry=-90;d.scrollTop=0;cube.style.transition='transform .4s';turn();fly.style.transform=from();setTimeout(()=>d.remove(),600)};
  d.oncancel=e=>{e.preventDefault();back()};d.querySelector('.x').onclick=back;
  d.querySelector('.more').onclick=()=>{d.remove();A.book(id)};
  d.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{[rx,ry]=x.dataset.v.split(',').map(Number);cube.style.transition='transform .6s';turn()});
  stage.onpointerdown=e=>{px=e.clientX;py=e.clientY;cube.style.transition='none';stage.setPointerCapture(e.pointerId)};
  stage.onpointermove=e=>{if(px===null)return;ry+=(e.clientX-px)*.6;rx-=(e.clientY-py)*.6;px=e.clientX;py=e.clientY;turn()};
  stage.onpointerup=stage.onpointercancel=()=>px=null;};
-let shot='';
-A.shoot=async()=>{const d=overlay('cam',`<div class="view"><video autoplay muted playsinline></video></div><p class="msg" role="status">${L('ضع الغلاف داخل الإطار','Fit the cover in the frame')}</p><div class="row"><button type="button" class="go">${L('التقط الصورة','Capture')}</button><button type="button" class="x">${L('إلغاء','Cancel')}</button></div>`);
- const v=d.querySelector('video'),go=d.querySelector('.go');let stream;
+let shot={};
+const FACES=[['cover','الغلاف','Front'],['back','الظهر','Back'],['spine','الكعب','Spine'],['edge','جنب الورق','Page edge'],['top','من فوق','Top'],['bottom','من تحت','Bottom']];
+const faceBtns=b=>FACES.map(f=>{const src=safeImg(shot[f[0]]||b[f[0]]);return `<button type="button" data-act="shoot" data-a="${f[0]}">${src?`<img src="${src}" alt="">`:'<i>📷</i>'}${L(f[1],f[2])}</button>`}).join('');
+A.shoot=async key=>{const f=FACES.find(x=>x[0]===key),T2=thick($('#bp').value),r=key==='cover'||key==='back'?2/3:key==='spine'||key==='edge'?T2/300:200/T2;
+ const out=r<1?[Math.round((r<.5?480:540)*r),r<.5?480:540]:[360,Math.round(360/r)];
+ const d=overlay('cam',`<b>${L(f[1],f[2])}</b><div class="view" style="aspect-ratio:${r};width:min(100%,${Math.round(56*r)}vh)"><video autoplay muted playsinline></video></div><p class="msg" role="status">${L('املأ الإطار بالجزء ده من الكتاب','Fill the frame with this side of the book')}</p><div class="row"><button type="button" class="go">${L('التقط الصورة','Capture')}</button><label class="gal"><button type="button">${L('من المعرض','Gallery')}</button><input type="file" accept="image/*" hidden></label><button type="button" class="x">${L('إلغاء','Cancel')}</button></div>`);
+ const v=d.querySelector('video'),go=d.querySelector('.go'),file=d.querySelector('input');let stream;
  const stop=()=>{stream&&stream.getTracks().forEach(t=>t.stop());d.remove()};
- d.oncancel=e=>{e.preventDefault();stop()};d.querySelector('.x').onclick=stop;
- go.onclick=()=>{const w=v.videoWidth,h=v.videoHeight;if(!w)return;const cw=Math.min(w,h*2/3),ch=cw*1.5,c=document.createElement('canvas');c.width=Math.min(420,Math.round(cw));c.height=Math.round(c.width*1.5);c.getContext('2d').drawImage(v,(w-cw)/2,(h-ch)/2,cw,ch,0,0,c.width,c.height);shot=c.toDataURL('image/jpeg',.8);const i=$('#bshot');if(i){i.src=shot;i.hidden=false}stop()};
+ const keep=(src,w,h)=>{const cw=Math.min(w,h*r),ch=cw/r,c=document.createElement('canvas');c.width=out[0];c.height=out[1];c.getContext('2d').drawImage(src,(w-cw)/2,(h-ch)/2,cw,ch,0,0,c.width,c.height);shot[key]=c.toDataURL('image/jpeg',.72);const g=$('#bfaces');if(g)g.innerHTML=faceBtns(bookNow);stop()};
+ d.oncancel=e=>{e.preventDefault();stop()};d.querySelector('.x').onclick=stop;d.querySelector('.gal button').onclick=()=>file.click();
+ file.onchange=()=>{const img=new Image(),u=URL.createObjectURL(file.files[0]);img.onload=()=>{keep(img,img.width,img.height);URL.revokeObjectURL(u)};img.onerror=()=>d.querySelector('.msg').textContent=L('تعذّرت قراءة الصورة.','Could not read the image.');img.src=u};
+ go.onclick=()=>{if(v.videoWidth)keep(v,v.videoWidth,v.videoHeight)};
  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});if(!d.isConnected)return stream.getTracks().forEach(t=>t.stop());v.srcObject=stream}
  catch(e){go.hidden=true;d.querySelector('.msg').textContent=L('تعذّر فتح الكاميرا. اسمح للتطبيق باستخدامها، أو اختر صورة من المعرض.','Could not open the camera. Allow camera access or pick from the gallery.')}};
+let bookNow={};
 function reader(){const c=C(),all=books(),shelf=all.filter(b=>b.status!=='wish'),now=all.filter(b=>b.status==='reading'),wish=all.filter(b=>b.status==='wish');
- const cases=Array.from({length:Math.floor(shelf.length/16)+1},(_,i)=>`<div class="case">${[0,1,2,3].map(r=>`<div class="shelf">${shelf.slice(i*16+r*4,i*16+r*4+4).map(bookBtn).join('')}</div>`).join('')}</div>`).join('');
+ const cases=Array.from({length:Math.floor(shelf.length/28)+1},(_,i)=>`<div class="case">${[0,1,2,3].map(r=>`<div class="shelf">${shelf.slice(i*28+r*7,i*28+r*7+7).map(bookBtn).join('')}</div>`).join('')}</div>`).join('');
  const bd=byDay('read'),y=String(new Date().getFullYear()),fin=all.filter(b=>(b.done||'').startsWith(y)).length;
  return `<div class="grid">${T&&T.type==='read'?timerCard():''}<div class="card span"><div class="row"><h2 class="grow">${L('مكتبتي','My library')}</h2>${btn('book',ic('plus')+L('إضافة كتاب','Add book'),'','pri')}</div><div class="shelves">${cases}</div>${shelf.length?'':`<p class="mut">${L('الرفوف فارغة. أضف أول كتاب وصوّر غلافه.','Shelves are empty. Add your first book.')}</p>`}</div>
  <div class="card"><h2>${L('أقرأ الآن','Reading now')}</h2><div class="list">${now.map(b=>{const p=b.pages?Math.min(100,b.page/b.pages*100):0;return `<div class="item"><div class="row"><span class="grow"><b>${esc(b.title)}</b><br><span class="mut">${N(b.page)}/${N(b.pages)} ${L('صفحة','pages')}</span></span>${btn('cont',L('أكمل','Continue'),b.id,'pri')}</div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')||empty(L('لا يوجد كتاب قيد القراءة.','Nothing in progress.'))}</div></div>
