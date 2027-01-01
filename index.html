@@ -72,6 +72,7 @@ header h1{flex:1;min-width:0}
 .faces{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .faces button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:12px;padding:6px;min-width:0}
 .faces img{height:74px;max-width:100%;object-fit:contain}.faces i{font-style:normal;font-size:26px;height:74px;display:flex;align-items:center}
+#b3 .top{position:sticky;top:0;align-self:flex-start;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 #b3 .stage{perspective:1100px;width:100%;height:340px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
 #b3 .fly{transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
 #b3 .cube{position:relative;width:200px;height:300px;transform-style:preserve-3d}
@@ -483,7 +484,7 @@ A.pull=(id,el)=>{const b=books().find(x=>x.id===id);if(!b)return;
  const st={reading:L('أقرؤه الآن','Reading'),next:L('في المكتبة','On shelf'),done:L('أنهيته','Finished'),wish:L('أريد شراءه','Wishlist')}[b.status]||'';
  const line=(t,v)=>v?`<p><small>${t}</small><br>${esc(v)}</p>`:'';
  const face=(w,h,t,cls,style,body='')=>`<div class="${cls}" style="width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;transform:${t};${style}">${body}</div>`;
- const d=overlay('b3',`<div class="stage"><div class="fly"><div class="cube" style="width:${W}px">${
+ const d=overlay('b3',`<button type="button" class="x top">→ ${L('رجوع','Back')}</button><div class="stage"><div class="fly"><div class="cube" style="width:${W}px">${
   face(W,H,`translateZ(${T2/2}px)`,'face',img?`background-image:url(${b.cover});background-size:100% 100%`:`background-color:${col}`,img?'':`<b style="font-size:24px">${esc(b.title)}</b><span>${esc(b.author)}</span>`)+
   face(W,H,`rotateY(180deg) translateZ(${T2/2}px)`,'face',pic('back',`background-color:${col}`),safeImg(b.back)?'':`<b>${esc(b.title)}</b>`)+
   face(T2,H,`rotateY(90deg) translateZ(${W/2}px)`,'face',pic('spine',`background-color:${col}`)+';padding:0',safeImg(b.spine)?'':`<b style="writing-mode:vertical-rl;font-size:14px;max-height:100%;overflow:hidden">${esc(b.title)}</b>`)+
@@ -500,7 +501,7 @@ A.pull=(id,el)=>{const b=books().find(x=>x.id===id);if(!b)return;
  turn();fly.style.transition='none';fly.style.transform=from();fly.offsetWidth;fly.style.transition='';fly.style.transform='none';
  setTimeout(()=>{if(px===null&&ry===-90){ry=-28;cube.style.transition='transform .7s';turn()}},650);
  const back=()=>{rx=0;ry=-90;d.scrollTop=0;cube.style.transition='transform .4s';turn();fly.style.transform=from();setTimeout(()=>d.remove(),600)};
- d.oncancel=e=>{e.preventDefault();back()};d.querySelector('.x').onclick=back;
+ d.oncancel=e=>{e.preventDefault();back()};d.querySelectorAll('.x').forEach(x=>x.onclick=back);
  d.querySelector('.more').onclick=()=>{d.remove();A.book(id)};
  d.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{[rx,ry]=x.dataset.v.split(',').map(Number);cube.style.transition='transform .6s';turn()});
  stage.onpointerdown=e=>{px=e.clientX;py=e.clientY;cube.style.transition='none';stage.setPointerCapture(e.pointerId)};
@@ -729,7 +730,7 @@ function settings(){const c=C(),g=(t,h)=>`<div class="card"><h2>${t}</h2><div cl
  return `<div class="grid">${g(L('الحساب','Account'),btn('profile',L('الاسم والصورة','Name and photo'))+(SB?`<p class="mut" dir="ltr">${esc(sess.email)}</p>`+btn('signout',L('تسجيل الخروج','Sign out')):btn('auth',c.auth?L('تغيير بيانات الدخول','Change login'):L('إنشاء شاشة دخول','Create login'))+(c.auth?btn('logout',L('تسجيل الخروج','Sign out')):'')))}
  ${g(L('اللغة والأرقام','Language and numbers'),btn('lang',c.lang==='ar'?'English':'العربية')+(c.lang==='ar'?btn('digits',c.digits==='arab'?'استخدم الأرقام 123':'استخدم الأرقام ١٢٣'):''))}
  ${g(L('الجلسات والأهداف','Sessions and goals'),btn('durations',L('مدة البومودورو','Pomodoro length'))+btn('goals',L('أهداف القراءة','Reading goals'))+btn('wirdSet',L('الورد اليومي','Daily wird'))+btn('times',L('مواقيت الصلاة والتذكير','Prayer times and reminder')))}
- ${g(L('الخصوصية','Privacy'),btn('pin',c.pin?L('تغيير رمز اليوميات','Change diary PIN'):L('رمز سري لليوميات','Set diary PIN'))+btn('hide',c.diaryHide?L('أظهر دفتر اليوميات','Show the diary book'):L('أخفِ دفتر اليوميات','Hide the diary book'))+`<p class="mut">${L('عند الإخفاء تُفتح اليوميات بالضغط على عنوان «الإعدادات».','When hidden, tap the Settings title to open the diary.')}</p>`)}
+ ${g(L('الخصوصية','Privacy'),btn('pin',c.pin?L('تغيير رمز اليوميات','Change diary PIN'):L('رمز سري لليوميات','Set diary PIN'))+btn('hide',c.diaryHide?L('أظهر دفتر اليوميات','Show the diary book'):L('أخفِ دفتر اليوميات','Hide the diary book'))+(c.diaryHide?btn('secretPick',L('مكان فتحها وهي مخفية','Where it hides')):'')+`<p class="mut">${L('عند الإخفاء تفتح اليوميات من المكان السري الذي تختاره.','When hidden, open the diary from your chosen secret spot.')}</p>`)}
  ${g(L('البيانات','Data'),(dl?btn('export',L('تنزيل نسخة احتياطية','Download backup')):'')+`<label>${L('استعادة نسخة','Restore backup')}<input type="file" accept=".json" data-chg="import"></label>`+btn('wipe',L('مسح كل البيانات','Erase all data'),'','danger')+`<p class="mut">${col?L('تُحفظ بياناتك في مساحتك الخاصة وعلى هذا الجهاز.','Saved to your private space and this device.'):L('تُحفظ بياناتك على هذا الجهاز فقط.','Saved on this device only.')}</p>`)}</div>`}
 A.profile=()=>{const c=C();sheet(L('الملف الشخصي','Profile'),inp('nm',L('الاسم','Name'),c.name)+`<label>${L('الصورة','Photo')}<input id="ph" type="file" accept="image/*"></label>`,async()=>{const f=$('#ph').files[0];if(f){try{c.photo=await shrink(f,128)}catch(e){return fail(L('تعذّرت قراءة الصورة.','Could not read the image.'))}}c.name=V('nm');save('core');return true})};
 A.auth=()=>sheet(L('شاشة الدخول','Login screen'),`<p class="mut">${L('قفل للشاشة على التطبيق، وليس تشفيرًا للبيانات.','A screen lock for the app. It does not encrypt data.')}</p>`+inp('em',L('البريد','Email'),(C().auth||{}).email,'email')+inp('pw',L('كلمة السر','Password'),'','password'),async()=>{if(!/^\S+@\S+\.\S+$/.test(V('em')))return fail(L('اكتب بريدًا صحيحًا.','Enter a valid email.'));if(V('pw').length<6)return fail(L('٦ أحرف على الأقل.','At least 6 characters.'));C().auth={email:V('em'),h:await hash(V('pw'))};unlocked=true;ls.set('hm.in',C().auth.h);save('core');return true});
@@ -739,7 +740,25 @@ A.lang=()=>{C().lang=C().lang==='ar'?'en':'ar';save('core');render()};
 A.digits=()=>{C().digits=C().digits==='arab'?'latn':'arab';save('core');render()};
 A.pin=()=>sheet(L('رمز اليوميات','Diary PIN'),(C().pin?inp('old',L('الرمز الحالي','Current PIN'),'','password'):'')+inp('pn',L('الرمز الجديد (فارغ لإلغائه)','New PIN (empty removes)'),'','password'),async()=>{if(C().pin&&await hash(V('old'))!==C().pin)return fail(L('الرمز الحالي غير صحيح.','Current PIN is wrong.'));if(V('pn')&&V('pn').length<4)return fail(L('٤ خانات على الأقل.','At least 4 characters.'));C().pin=V('pn')?await hash(V('pn')):'';save('core');return true});
 A.hide=()=>{C().diaryHide=!C().diaryHide;save('core');render()};
-A.secret=()=>{if(C().diaryHide)A.diary()};
+/* phone back button closes the top layer instead of leaving the app */
+const canBack=()=>!!($('#cam')||$('#b3')||dialogOpen()||(view==='reader'&&tab.reader)||diaryOpen||view!=='home');
+function guard(){if(!(history.state&&history.state.hm)&&canBack())history.pushState({hm:1},'')}
+function goBack(){const o=$('#cam')||$('#b3');if(o)o.oncancel(new Event('cancel'));else if(dialogOpen())close();else if(view==='reader'&&tab.reader){tab.reader='';render()}else if(diaryOpen){diaryOpen=false;render()}else if(view!=='home'){view='home';render()}}
+window.addEventListener('popstate',()=>{if(location.hash||(SB&&!sess))return;goBack();setTimeout(guard,700)});
+document.addEventListener('click',()=>setTimeout(guard,0));
+/* diary ruling: measure where the Arabic baseline really falls on this phone */
+function ruleDiary(){const t=$('#diary');if(!t)return;const cs=getComputedStyle(t),m=document.createElement('div'),mark=document.createElement('span');
+ m.style.cssText='position:absolute;visibility:hidden;white-space:pre;top:0';m.style.font=cs.font;m.style.lineHeight=cs.lineHeight;
+ mark.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';m.append('مبتدأ',mark);t.parentNode.append(m);
+ const base=Math.round(mark.offsetTop),one=m.offsetHeight;m.textContent=Array(10).fill('مبتدأ').join('\n');const lh=m.offsetHeight/10||one;m.remove();
+ t.style.backgroundImage=`repeating-linear-gradient(transparent 0 ${base}px,#b9c4c8 ${base}px ${base+1}px,transparent ${base+1}px ${lh}px)`}
+document.fonts&&document.fonts.addEventListener('loadingdone',ruleDiary);
+/* where the hidden diary opens from */
+const SPOTS=()=>[['title',L('عنوان «الإعدادات» (ضغطة واحدة)','Settings title (one tap)'),1],['logo',L('اللوجو أعلى الشاشة (٣ ضغطات)','The logo (3 taps)'),3],['date',L('التاريخ أعلى الشاشة (٣ ضغطات)','The date (3 taps)'),3],...['muslim','study','reader','personal'].map(v=>[v,L('عنوان قسم «','Title of “')+TITLES()[v]+L('» (٣ ضغطات)','” (3 taps)'),3])];
+let taps=0,tapAt=0;
+A.secret=where=>{const c=C();if(!c.diaryHide)return;const want=c.secret||'title',hit=where==='title'?(view==='settings'?want==='title':want===view):where===want;if(!hit)return;
+ taps=Date.now()-tapAt<1500?taps+1:1;tapAt=Date.now();if(taps>=SPOTS().find(s=>s[0]===want)[2]){taps=0;A.diary()}};
+A.secretPick=()=>sheet(L('مكان اليوميات المخفية','Hidden diary spot'),sel('sp',L('تفتح من','Open from'),SPOTS().map(s=>[s[0],s[1]]),C().secret||'title'),()=>{C().secret=V('sp');save('core');return true});
 A.export=async()=>{try{await dl.save({filename:'hm-life-backup-'+today()+'.json',data:JSON.stringify(D)})}catch(e){toast(L('لم يتم التنزيل.','Download not completed.'))}};
 A.import=async(_,el)=>{try{const x=JSON.parse(await el.files[0].text());if(!x.core||!Array.isArray(x.core.v.subjects))throw 0;confirmDo(L('استبدال البيانات بالنسخة؟','Replace data with this backup?'),()=>{const now=Date.now();for(const k in D)if(!x[k]&&(k.startsWith('book-')))D[k].v.del=true,save(k);else if(!x[k]&&k!=='core'){D[k].v=k.startsWith('ses-')?{list:[]}:k.startsWith('diary-')?{e:{}}:{prayers:{},wird:{},tasbih:{},marks:{}};save(k)}for(const k in x)if(x[k]&&x[k].v){D[k]={t:now,v:x[k].v,b:(D[k]||{}).b};save(k)}migrate()})}catch(e){toast(L('الملف ليس نسخة صالحة.','Not a valid backup.'))}};
 A.wipe=()=>confirmDo(L('مسح كل البيانات نهائيًا؟ نزّل نسخة أولًا إن أردت.','Erase everything permanently?'),()=>{for(const k in D){D[k].v=k==='core'?core0():k.startsWith('ses-')?{list:[]}:k.startsWith('diary-')?{e:{}}:k.startsWith('book-')?{del:true}:{prayers:{},wird:{},tasbih:{},marks:{}};save(k)}T=null;saveT();migrate()});
@@ -775,8 +794,8 @@ function render(){const c=C(),app=$('#app');if(day0!==today()){if(cur===day0)cur
  const views={home,muslim,study,reader,personal,progress:prog,stats,settings,ach:achievements},title=view==='home'?L('أهلًا ','Hi ')+esc(c.name):TITLES()[view];
  const hb=(v,i)=>`<button class="hb ${view===v?'pri':''}" data-act="go" data-a="${v}" aria-label="${TITLES()[v]}">${ic(i)}</button>`;
  const HS='.hw,.tabs,.shelves,.bars',pos=shown===view+JSON.stringify(tab)?[...app.querySelectorAll(HS)].map(e=>e.scrollLeft):null;
- app.innerHTML=`<div class="wrap"><header dir="rtl">${LOGO()}<h1 ${view==='settings'?'data-act="secret"':''}>${title}<div class="mut">${F(today(),{weekday:'short',day:'numeric',month:'long'})}</div></h1><button class="av" data-act="profile" aria-label="${L('الملف الشخصي','Profile')}">${safeImg(c.photo)?`<img src="${c.photo}" alt="">`:ic('user')}</button>${hb('ach','cup')}${hb('progress','cal')}${hb('stats','chart')}${hb('settings','gear')}</header>
- ${syncErr?`<div class="note row"><span class="grow">${L('تعذّرت المزامنة. بياناتك محفوظة على هذا الجهاز.','Sync failed. Your data is kept on this device.')}</span>${btn('retry',L('أعد المحاولة','Retry'))}</div>`:''}<main>${views[view]()}</main></div>`;drawNav();paintHeart();syncWidgets();shown=view+JSON.stringify(tab);
+ app.innerHTML=`<div class="wrap"><header dir="rtl"><span data-act="secret" data-a="logo">${LOGO()}</span><h1 data-act="secret" data-a="title">${title}<div class="mut" data-act="secret" data-a="date">${F(today(),{weekday:'short',day:'numeric',month:'long'})}</div></h1><button class="av" data-act="profile" aria-label="${L('الملف الشخصي','Profile')}">${safeImg(c.photo)?`<img src="${c.photo}" alt="">`:ic('user')}</button>${hb('ach','cup')}${hb('progress','cal')}${hb('stats','chart')}${hb('settings','gear')}</header>
+ ${syncErr?`<div class="note row"><span class="grow">${L('تعذّرت المزامنة. بياناتك محفوظة على هذا الجهاز.','Sync failed. Your data is kept on this device.')}</span>${btn('retry',L('أعد المحاولة','Retry'))}</div>`:''}<main>${views[view]()}</main></div>`;drawNav();paintHeart();syncWidgets();ruleDiary();shown=view+JSON.stringify(tab);
  app.querySelectorAll(HS).forEach((e,i)=>{if(pos&&pos[i]!==undefined)e.scrollLeft=pos[i];else if(e.classList.contains('bars'))e.scrollLeft=e.scrollWidth;else{const on=e.querySelector('button.on');if(on)e.scrollLeft+=on.getBoundingClientRect().left-e.getBoundingClientRect().left-(e.clientWidth-on.offsetWidth)/2}})}
 A.retry=retry;
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el&&A[el.dataset.act])A[el.dataset.act](el.dataset.a||'',el)});
